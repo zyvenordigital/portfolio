@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `shaandar`, `zargul`, `raftaar`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
+`show` can be `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
 
 ## Thandak, the 3D juice bar
 
@@ -41,4 +41,4 @@ The photographs in Shaandar, Zargul and Raftaar were made with an AI image tool.
 3. Run `node build.mjs`, then copy everything in `source/dist/` to the top of the repository.
 
 The sample businesses are concepts. Their products and prices are invented.
-Fonts: Familjen Grotesk, Public Sans, Rozha One, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans and Archivo, SIL Open Font License.
+Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans and Archivo, SIL Open Font License.

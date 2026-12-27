@@ -1,6 +1,6 @@
 // Builds dist/index.html and dist/shots/. Run: node build.mjs
 import { readFileSync as rd, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
-import { SAMPLES, WHATSAPP, INSTAGRAM } from './samples.mjs';
+import { SAMPLES, WHATSAPP, INSTAGRAM, HERO } from './samples.mjs';
 const b64 = (p) => rd(p).toString('base64'), meta = JSON.parse(rd('shots/meta.json'));
 const font = (n, w, p) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64('node_modules/' + p)}) format('woff2')}`;
 const used = new Set(), shot = (k) => { used.add(k); return `shots/${k}.webp`; };
@@ -15,14 +15,14 @@ const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
 <div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}"${s.takesName ? ' data-named' : ''} target="_blank" rel="noopener">${s.open}</a></div>
 <div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
-const by = (id) => SAMPLES.find((s) => s.id === id), A = by('shaandar'), B = by('zargul'), cats = [...new Set(SAMPLES.map((s) => s.cat))];
+const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id)), cats = [...new Set(SAMPLES.map((s) => s.cat))];
 const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c]) => [v, { c, d: { src: shot(`${s.key}-${v}-d`), color: meta[`${s.key}-${v}-d`].color }, m: { src: shot(`${s.key}-${v}-m`), color: meta[`${s.key}-${v}-m`].color } }])) })) };
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: groom and menswear, 3D jewellery, 3D running shoes, a 3D juice bar, a 3D bakery and a clothing store, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: groom and menswear, 3D jewellery, 3D running shoes, a 3D skincare store, a 3D juice bar, a 3D bakery and a clothing store, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -43,6 +43,7 @@ ${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-norm
 ${font('Tenor Sans', '400', '@fontsource/tenor-sans/files/tenor-sans-latin-400-normal.woff2')}
 ${font('Rakkas', '400', '@fontsource/rakkas/files/rakkas-latin-400-normal.woff2')}
 ${font('Archivo', '100 900;font-style:italic;font-stretch:62% 125%', '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2')}
+${font('Gabarito', '400 900', '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2')}
 ${font('Lalezar', '400', '@fontsource/lalezar/files/lalezar-latin-400-normal.woff2')}
 :root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -89,7 +90,7 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
 <header class="open"><div class="top"><strong><svg viewBox="32 33.600 86 82.400" aria-hidden="true"><path d="${LOGO}"/></svg>Zyvenor Digital</strong><a href="#ask">Ask for a website</a></div>
 <div class="say"><h1>See your name on our work</h1><p>${words[SAMPLES.length]} working websites you can open and test today.</p>
 <label for="name">Your business name</label><input class="name" id="name" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Type it here"><p class="hint" id="hint" role="status">It appears on every screen below.</p></div>
-<div class="stage" data-sample-static>${screen(A, 'mehndi', 'd', true)}${screen(B, 'ring', 'm', true)}</div></header>
+<div class="stage" data-sample-static>${screen(A, HERO[0][1], 'd', true)}${screen(B, HERO[1][1], 'm', true)}</div></header>
 <main>
 <div class="cats" id="cats" role="group" aria-label="Choose a kind of business"><button type="button" data-c="" aria-pressed="true">All</button>${cats.map((c) => `<button type="button" data-c="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
 ${SAMPLES.map(band).join('\n')}

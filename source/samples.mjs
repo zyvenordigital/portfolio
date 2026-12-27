@@ -2,6 +2,7 @@
 // WHATSAPP: digits only with country code, e.g. '923001234567'. Leave empty to show "Copy my message" instead.
 export const WHATSAPP = '923141949269';
 export const INSTAGRAM = 'zyvenordigitalofficial';
+export const HERO = [['shaandar', 'mehndi'], ['zargul', 'ring']]; // the computer and phone in the opening
 export const SAMPLES = [
   {
     id: 'shaandar', cat: 'Clothing', name: 'Shaandar', type: 'Groom and menswear', like: 'groom and menswear website', key: 'shd', font: "'Rakkas'", weight: 400, track: '0', room: 420, roomM: 230, takesName: true,
@@ -32,6 +33,16 @@ export const SAMPLES = [
     can: ['Turn the shoe and see the sole', 'Find their size with a sheet of paper', 'Order on WhatsApp and pay on delivery'],
     test: 'Scroll slowly to the wet road. Then measure your foot and press “Use this size”.',
     open: 'Open the shoe shop',
+  },
+  {
+    id: 'shabnam', cat: 'Beauty', name: 'Shabnam', type: 'Skincare store', like: 'skincare store', key: 'sha', font: "'Gabarito'", weight: 800, track: '-0.03em', room: 860, roomM: 230,
+    url: 'https://zyvenordigital.github.io/shabnam-skincare/', bg: '#D6EE3A', ink: '#12352A', btn: '#12352A', btnInk: '#FFFFFF',
+    line: 'A 3D bottle opens as you scroll, then the store builds your routine.',
+    viewsLabel: 'Move through the page',
+    views: [['open', 'The bottle', '#D6EE3A', '#12352A', '#12352A', '#FFFFFF'], ['drop', 'By the drop', '#FFC93F', '#12352A', '#12352A', '#FFFFFF'], ['four', 'Four steps', '#8FE0CB', '#12352A', '#12352A', '#FFFFFF'], ['routine', 'Your routine', '#12352A', '#FFFFFF', '#D6EE3A', '#12352A']],
+    can: ['Get a routine for their skin type', 'Search and filter 24 products', 'Check if two products can be used together'],
+    test: 'Choose your skin type, add the full routine, and fill in the cash on delivery form.',
+    open: 'Open the skincare store',
   },
   {
     id: 'thandak', cat: 'Food and drink', name: 'Thandak', type: 'Juice bar and cafe', like: 'juice bar website', key: 'tha', font: "'Lalezar'", weight: 400, track: '0', room: 540, roomM: 160, takesName: true,
