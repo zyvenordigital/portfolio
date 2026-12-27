@@ -1,6 +1,6 @@
 // Builds one self-contained file: dist/index.html. Run: node build.mjs
 import { readFileSync as rd, writeFileSync, mkdirSync } from 'node:fs';
-import { SAMPLES, WHATSAPP, INSTAGRAM } from './samples.mjs';
+import { SAMPLES, WHATSAPP, INSTAGRAM, HERO } from './samples.mjs';
 const b64 = (p) => rd(p).toString('base64'), meta = JSON.parse(rd('shots/meta.json'));
 const font = (n, w, p) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64('node_modules/' + p)}) format('woff2')}`;
 const shot = (k) => `data:image/webp;base64,${b64(`shots/${k}.webp`)}`;
@@ -15,14 +15,15 @@ const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
 <div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}" target="_blank" rel="noopener">${s.open}</a></div>
 <div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
-const [A, B] = SAMPLES;
-const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c]) => [v, { c, d: { src: shot(`${s.key}-${v}-d`), color: meta[`${s.key}-${v}-d`].color }, m: { src: shot(`${s.key}-${v}-m`), color: meta[`${s.key}-${v}-m`].color } }])) })) };
+const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id));
+const names = SAMPLES.map((s) => s.name), named = names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c], n) => [v, { c, d: { src: n ? shot(`${s.key}-${v}-d`) : '', color: meta[`${s.key}-${v}-d`].color }, m: { src: n ? shot(`${s.key}-${v}-m`) : '', color: meta[`${s.key}-${v}-m`].color } }])) })) };
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a clothing store and a 3D bakery site. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a 3D skincare store, a clothing store and a 3D bakery site. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -39,6 +40,7 @@ const html = `<!DOCTYPE html>
 <style>
 ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
+${font('Gabarito', '400 900', '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2')}
 ${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2')}
 :root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -83,7 +85,7 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
 <header class="open"><div class="top"><strong><svg viewBox="32 33.600 86 82.400" aria-hidden="true"><path d="${LOGO}"/></svg>Zyvenor Digital</strong><a href="#ask">Ask for a website</a></div>
 <div class="say"><h1>See your name on our work</h1><p>${words[SAMPLES.length]} working websites you can open and test today.</p>
 <label for="name">Your business name</label><input class="name" id="name" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Type it here"><p class="hint" id="hint" role="status">It appears on every screen below.</p></div>
-<div class="stage" data-sample-static>${screen(A, 'gulnar', 'd', true)}${screen(B, 'whole', 'm', true)}</div></header>
+<div class="stage" data-sample-static>${screen(A, HERO[0][1], 'd', true)}${screen(B, HERO[1][1], 'm', true)}</div></header>
 <main>
 ${SAMPLES.map(band).join('\n')}
 <section class="make" aria-labelledby="mk"><h2 id="mk">How we make yours</h2><dl>
@@ -95,7 +97,7 @@ ${SAMPLES.map(band).join('\n')}
 <section class="ask" id="ask" aria-labelledby="ask-t"><div class="say2"><h2 id="ask-t">Want one like these?</h2><p>Choose the sample you liked. ${WHATSAPP ? 'We write the message, you press send.' : 'We write the message. Copy it and send it to us in your WhatsApp chat.'}</p></div>
 <div><fieldset class="pick"><legend>I liked</legend>${SAMPLES.map((s, i) => `<label><input type="radio" name="liked" value="${s.id}"${i ? '' : ' checked'}>${s.type}</label>`).join('')}<label><input type="radio" name="liked" value="other">Something different</label></fieldset>
 <p class="msg" id="msg"></p>${WHATSAPP ? '<a class="btn" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>' : '<button type="button" class="btn" id="send">Copy my message</button>'}<p class="done" id="done" role="status"></p></div>
-<footer><p>${SAMPLES.map((s) => s.name).join(' and ')} are concept businesses we made up to show our work. The websites are real; their products and prices are samples.</p><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM}</a></footer></section>
+<footer><p>${named} are concept businesses we made up to show our work. The websites are real; their products and prices are samples.</p><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM}</a></footer></section>
 <script>
 {
 const D=${JSON.stringify(data)};
@@ -107,7 +109,7 @@ const message=()=>{const n=clean(name.value),id=$('[name=liked]:checked').value,
 const draw=()=>{const n=clean(name.value);$$('.mark').forEach(m=>{m.textContent=n||m.dataset.name;fit(m)});$('#hint').textContent=n?'Scroll down to see '+n+' on each website.':'It appears on every screen below.';message()};
 name.addEventListener('input',()=>{draw();try{const u=new URL(location.href);clean(name.value)?u.searchParams.set('for',clean(name.value)):u.searchParams.delete('for');history.replaceState(null,'',u)}catch{}});
 name.addEventListener('keydown',e=>{if(e.key==='Enter'){name.blur();$('.band').scrollIntoView()}});
-$$('.band').forEach(b=>{const s=D.samples.find(x=>x.id===b.dataset.sample);b.addEventListener('click',e=>{const k=e.target.closest('[data-view]');if(!k)return;const v=s.views[k.dataset.view];$$('[data-view]',b).forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.screen',b).forEach(x=>{const o=v[x.dataset.screen];$('img',x).src=o.src;$('.mark',x).style.color=o.color});['--bg','--fg','--btn','--btn-ink'].forEach((p,i)=>v.c[i]&&b.style.setProperty(p,v.c[i]))})});
+$$('.band').forEach(b=>{const s=D.samples.find(x=>x.id===b.dataset.sample);$$('.screen',b).forEach(x=>{Object.values(s.views)[0][x.dataset.screen].src=$('img',x).src});b.addEventListener('click',e=>{const k=e.target.closest('[data-view]');if(!k)return;const v=s.views[k.dataset.view];$$('[data-view]',b).forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.screen',b).forEach(x=>{const o=v[x.dataset.screen];$('img',x).src=o.src;$('.mark',x).style.color=o.color});['--bg','--fg','--btn','--btn-ink'].forEach((p,i)=>v.c[i]&&b.style.setProperty(p,v.c[i]))})});
 $$('[name=liked]').forEach(r=>r.addEventListener('change',message));
 if(!D.wa)$('#send').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#done').textContent='Copied. Now paste it in your WhatsApp chat with us.'}catch{getSelection().selectAllChildren($('#msg'));$('#done').textContent='The message is selected. Copy it, then paste it in WhatsApp.'}});
 // Personal links: add ?for=Sana%20Bakery&show=parat to open with a name filled in and that sample first.

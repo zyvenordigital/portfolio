@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `naqshmira` or `parat`. Use `%20` for spaces.
+`show` can be `shabnam`, `naqshmira` or `parat`. Use `%20` for spaces.
 
 ## Add a sample
 

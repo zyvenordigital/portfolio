@@ -2,7 +2,18 @@
 // WHATSAPP: digits only with country code, e.g. '923001234567'. Leave empty to show "Copy my message" instead.
 export const WHATSAPP = '923141949269';
 export const INSTAGRAM = 'zyvenordigitalofficial';
+export const HERO = [['shabnam', 'open'], ['parat', 'whole']]; // the computer and phone in the opening
 export const SAMPLES = [
+  {
+    id: 'shabnam', name: 'Shabnam', type: 'Skincare store', like: 'skincare store', key: 'sha', font: "'Gabarito'", weight: 800, track: '-0.03em', room: 860, roomM: 230,
+    url: 'https://zyvenordigital.github.io/shabnam-skincare/', bg: '#D6EE3A', ink: '#12352A', btn: '#12352A', btnInk: '#FFFFFF',
+    line: 'A 3D bottle opens as you scroll, then the store builds your routine.',
+    viewsLabel: 'Move through the page',
+    views: [['open', 'The bottle', '#D6EE3A', '#12352A', '#12352A', '#FFFFFF'], ['drop', 'By the drop', '#FFC93F', '#12352A', '#12352A', '#FFFFFF'], ['four', 'Four steps', '#8FE0CB', '#12352A', '#12352A', '#FFFFFF'], ['routine', 'Your routine', '#12352A', '#FFFFFF', '#D6EE3A', '#12352A']],
+    can: ['Get a routine for their skin type', 'Search and filter 24 products', 'Check if two products can be used together'],
+    test: 'Choose your skin type, add the full routine, and fill in the cash on delivery form.',
+    open: 'Open the skincare store',
+  },
   {
     id: 'naqshmira', name: 'Naqshmira', type: 'Clothing store', like: 'clothing store', key: 'naq', font: "'Public Sans'", weight: 680, track: '-0.03em', room: 560, roomM: 190,
     url: 'https://zyvenordigital.github.io/naqshmira-store/', bg: '#9B0E68', ink: '#F6F5DC', btn: '#D3DE93', btnInk: '#3A0527',
