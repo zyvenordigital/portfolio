@@ -1,0 +1,120 @@
+// Builds one self-contained file: dist/index.html. Run: node build.mjs
+import { readFileSync as rd, writeFileSync, mkdirSync } from 'node:fs';
+import { SAMPLES, WHATSAPP, INSTAGRAM } from './samples.mjs';
+const b64 = (p) => rd(p).toString('base64'), meta = JSON.parse(rd('shots/meta.json'));
+const font = (n, w, p) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64('node_modules/' + p)}) format('woff2')}`;
+const shot = (k) => `data:image/webp;base64,${b64(`shots/${k}.webp`)}`;
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+// A real capture of the live site, with the site name set as live text in the same place.
+const screen = (s, view, d, first) => { const m = meta[`${s.key}-${view}-${d}`], W = m.w;
+  return `<div class="screen ${d}" data-screen="${d}" style="aspect-ratio:${W}/${m.vh}"><img src="${shot(`${s.key}-${view}-${d}`)}" width="${W}" height="${m.vh}" alt="${esc(s.name)} ${d === 'd' ? 'on a computer' : 'on a phone'}"><b class="mark" data-name="${esc(s.name)}" data-max="${d === 'd' ? s.room : s.roomM}" style="left:${m.x / W * 100}%;top:${(m.y + m.h / 2) / m.vh * 100}%;--fs:${m.size / W * 100};color:${m.color};font-family:${s.font},sans-serif;font-weight:${s.weight};letter-spacing:${s.track}">${esc(s.name)}</b></div>`; };
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
+<div class="show">${screen(s, s.views[0][0], 'd')}${screen(s, s.views[0][0], 'm')}</div>
+<div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
+<div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}" target="_blank" rel="noopener">${s.open}</a></div>
+<div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
+const [A, B] = SAMPLES;
+const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c]) => [v, { c, d: { src: shot(`${s.key}-${v}-d`), color: meta[`${s.key}-${v}-d`].color }, m: { src: shot(`${s.key}-${v}-m`), color: meta[`${s.key}-${v}-m`].color } }])) })) };
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zyvenor Digital: our work</title>
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a clothing store and a 3D bakery site. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zyvenordigital.github.io/portfolio/">
+<meta property="og:image" content="https://zyvenordigital.github.io/portfolio/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="See your name on our work | Zyvenor Digital">
+<meta property="og:description" content="Working websites you can open and test. Type your business name to see it on each one.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101C4C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101C4C'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E">
+<style>
+${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
+${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
+${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2')}
+:root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:#fff;font:400 18px/1.5 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img{display:block;width:100%;height:auto}a{color:inherit}
+h1,h2{font-weight:500;letter-spacing:-.03em;line-height:1;text-wrap:balance}h2{font-size:clamp(38px,5.2vw,84px)}h3{font-size:18px;font-weight:700;margin-bottom:8px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:10px;background:var(--btn,#fff);color:var(--btn-ink,#101C4C);font-weight:700;text-decoration:none;text-align:center}.btn:hover{box-shadow:inset 0 0 0 2px var(--btn-ink,#101C4C)}
+.screen{position:relative;overflow:hidden;container-type:inline-size;background:#ddd}.screen img{position:absolute;inset:0;height:100%}.mark{position:absolute;transform:translateY(-50%);font-size:calc(var(--fs)*var(--fit,1)*1cqw);line-height:1.3;white-space:nowrap}
+.screen.d{border-radius:clamp(6px,.8vw,12px);box-shadow:0 24px 60px rgb(0 0 0/.28)}.screen.m{border-radius:clamp(14px,1.8vw,26px);border:clamp(4px,.5vw,7px) solid #0b0b0f;box-shadow:0 20px 50px rgb(0 0 0/.35)}
+
+.open{min-height:min(100svh,980px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 clamp(28px,4vw,72px);overflow:hidden}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad)}.top strong{font-size:22px;letter-spacing:-.02em}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
+.say{padding:20px 0 64px var(--pad);align-self:center}h1{font-size:clamp(46px,6.3vw,116px)}.say>p{margin:22px 0 28px;font-size:20px;max-width:30ch}
+label{display:block;font-weight:700;margin-bottom:8px}.name{display:block;width:100%;max-width:460px;min-height:68px;padding:0 20px;border:0;border-radius:10px;background:#fff;color:var(--navy);font-size:26px;font-weight:500;letter-spacing:-.01em}.name::placeholder{color:#5c6485;opacity:1}
+.hint{margin-top:10px;min-height:27px;font-size:16px}
+.stage{position:relative;align-self:center;margin-right:calc(-1*clamp(0px,7vw,140px));padding-bottom:64px}.stage .d{width:100%}.stage .m{position:absolute;left:-5%;bottom:0;width:25%}
+
+.band{background:var(--bg);color:var(--fg);padding:clamp(56px,7vw,120px) var(--pad);transition:background .45s,color .45s}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.2885fr);gap:clamp(12px,2vw,32px);align-items:stretch;max-width:1500px;margin:auto}.flip .show{grid-template-columns:minmax(0,.2885fr) minmax(0,1fr)}.flip .show .m{order:-1}
+.views{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin:26px auto 0;max-width:1500px}.views span{font-weight:700;margin-right:4px}.views button{background:none;border:0;padding:0;min-height:46px;font-size:19px;color:inherit}.views button:hover,.views [aria-pressed=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.views [aria-pressed=true]{font-weight:700}
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:32px clamp(28px,4vw,64px);max-width:1500px;margin:clamp(36px,4.4vw,72px) auto 0}.line{font-size:clamp(20px,1.7vw,26px);line-height:1.35;margin:18px 0 26px;max-width:27ch}.about li+li{margin-top:8px}
+
+.make{background:#fff;color:#141A33;padding:clamp(64px,8vw,130px) var(--pad)}.make h2{max-width:15ch}.make dl{margin:clamp(32px,4vw,60px) 0 0}.make dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px clamp(28px,4vw,72px);padding:12px 0}.make dt{font-size:clamp(24px,2.4vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.15}.make dd{margin:0;max-width:46ch;align-self:center}
+.ask{padding:clamp(64px,8vw,130px) var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,5vw,90px);align-items:start}.ask .say2 p{margin-top:20px;font-size:20px;max-width:30ch}
+.pick{border:0;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}.pick legend{font-weight:700;padding:0;margin-bottom:4px}.pick label{display:flex;align-items:center;gap:9px;margin:0;min-height:44px;font-weight:400;cursor:pointer}.pick input{width:20px;height:20px;margin:0;accent-color:#25A35A}
+.msg{background:#DDF3D0;color:#16301A;border-radius:16px 16px 4px 16px;padding:22px 24px;font-size:19px;margin-bottom:18px;overflow-wrap:anywhere}.done{min-height:27px;margin-top:12px}
+footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;margin-top:clamp(40px,6vw,90px);font-size:16px}footer p{max-width:62ch}footer a{display:inline-flex;min-height:44px;align-items:center}
+
+@media(max-width:900px){.about{grid-template-columns:1fr 1fr}.about>:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+.open{display:block;min-height:0}.top{padding-block:12px}.say{padding:18px var(--pad) 0}h1{font-size:clamp(44px,13.4vw,72px)}.say>p{margin:14px 0 20px;font-size:18px}.name{max-width:none;min-height:60px;font-size:22px}
+.stage{margin:14px -34% 0 var(--pad);padding-bottom:44px}.stage .m{left:auto;right:36%;width:27%}
+.band{padding-inline:0}.show,.flip .show{display:block;position:relative;padding:0 var(--pad) 0}.show .m,.flip .show .m{width:min(64%,270px);margin:-22px auto 0;position:relative}.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:var(--pad);gap:4px 20px}.views>*{flex:none}.views span{display:none}.about{grid-template-columns:1fr;padding-inline:var(--pad)}
+.make dl div,.ask{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="open"><div class="top"><strong>Zyvenor Digital</strong><a href="#ask">Ask for a website</a></div>
+<div class="say"><h1>See your name on our work</h1><p>${words[SAMPLES.length]} working websites you can open and test today.</p>
+<label for="name">Your business name</label><input class="name" id="name" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Type it here"><p class="hint" id="hint" role="status">It appears on every screen below.</p></div>
+<div class="stage" data-sample-static>${screen(A, 'gulnar', 'd', true)}${screen(B, 'whole', 'm', true)}</div></header>
+<main>
+${SAMPLES.map(band).join('\n')}
+<section class="make" aria-labelledby="mk"><h2 id="mk">How we make yours</h2><dl>
+<div><dt>Tell us about the business</dt><dd>What you sell, who buys it, and what a visitor should do first: order, book or call.</dd></div>
+<div><dt>See the design first</dt><dd>You look at the design with your own name and products, and ask for changes before we build.</dd></div>
+<div><dt>We build it for phones and computers</dt><dd>With WhatsApp ordering or enquiries, and the basics that help Google find you.</dd></div>
+<div><dt>Test it, then go live</dt><dd>You try everything on your own phone. When you approve it, we put it on your web address.</dd></div></dl></section>
+</main>
+<section class="ask" id="ask" aria-labelledby="ask-t"><div class="say2"><h2 id="ask-t">Want one like these?</h2><p>Choose the sample you liked. ${WHATSAPP ? 'We write the message, you press send.' : 'We write the message. Copy it and send it to us in your WhatsApp chat.'}</p></div>
+<div><fieldset class="pick"><legend>I liked</legend>${SAMPLES.map((s, i) => `<label><input type="radio" name="liked" value="${s.id}"${i ? '' : ' checked'}>${s.type}</label>`).join('')}<label><input type="radio" name="liked" value="other">Something different</label></fieldset>
+<p class="msg" id="msg"></p>${WHATSAPP ? '<a class="btn" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>' : '<button type="button" class="btn" id="send">Copy my message</button>'}<p class="done" id="done" role="status"></p></div>
+<footer><p>${SAMPLES.map((s) => s.name).join(' and ')} are concept businesses we made up to show our work. The websites are real; their products and prices are samples.</p><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM}</a></footer></section>
+<script>
+{
+const D=${JSON.stringify(data)};
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const name=$('#name'),clean=t=>t.replace(/\\s+/g,' ').trim().slice(0,24);
+// Shrinks a long name so that it stays clear of the menu, as it would on the real site.
+const fit=m=>{m.style.setProperty('--fit',1);const box=m.parentElement.clientWidth,W=m.parentElement.dataset.screen==='d'?1440:390,max=m.dataset.max/W*box;if(m.scrollWidth>max)m.style.setProperty('--fit',(max/m.scrollWidth).toFixed(3))};
+const message=()=>{const n=clean(name.value),id=$('[name=liked]:checked').value,s=D.samples.find(x=>x.id===id);const t='Assalam o Alaikum! '+(s?'I liked your '+s.like+' sample ('+s.name+'). ':'I have seen your samples. ')+(n?'I would like a website for '+n+'.':'I would like a website for my business.');$('#msg').textContent=t;$('#done').textContent='';if(D.wa)$('#send').href='https://wa.me/'+D.wa+'?text='+encodeURIComponent(t)};
+const draw=()=>{const n=clean(name.value);$$('.mark').forEach(m=>{m.textContent=n||m.dataset.name;fit(m)});$('#hint').textContent=n?'Scroll down to see '+n+' on each website.':'It appears on every screen below.';message()};
+name.addEventListener('input',()=>{draw();try{const u=new URL(location.href);clean(name.value)?u.searchParams.set('for',clean(name.value)):u.searchParams.delete('for');history.replaceState(null,'',u)}catch{}});
+name.addEventListener('keydown',e=>{if(e.key==='Enter'){name.blur();$('.band').scrollIntoView()}});
+$$('.band').forEach(b=>{const s=D.samples.find(x=>x.id===b.dataset.sample);b.addEventListener('click',e=>{const k=e.target.closest('[data-view]');if(!k)return;const v=s.views[k.dataset.view];$$('[data-view]',b).forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.screen',b).forEach(x=>{const o=v[x.dataset.screen];$('img',x).src=o.src;$('.mark',x).style.color=o.color});['--bg','--fg','--btn','--btn-ink'].forEach((p,i)=>v.c[i]&&b.style.setProperty(p,v.c[i]))})});
+$$('[name=liked]').forEach(r=>r.addEventListener('change',message));
+if(!D.wa)$('#send').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#done').textContent='Copied. Now paste it in your WhatsApp chat with us.'}catch{getSelection().selectAllChildren($('#msg'));$('#done').textContent='The message is selected. Copy it, then paste it in WhatsApp.'}});
+// Personal links: add ?for=Sana%20Bakery&show=parat to open with a name filled in and that sample first.
+const q=new URLSearchParams(location.search);if(q.get('for'))name.value=clean(q.get('for'));
+const first=q.get('show')&&document.getElementById(q.get('show'));if(first?.matches('.band')){$('main').prepend(first);const r=$('[name=liked][value="'+first.id+'"]');if(r)r.checked=true}
+draw();document.fonts?.ready.then(draw);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;$$('.mark').forEach(fit)}});
+}
+</script>
+</body>
+</html>
+`;
+mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); console.log((html.length / 1e6).toFixed(2) + ' MB');

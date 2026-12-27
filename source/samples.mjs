@@ -1,0 +1,26 @@
+// The portfolio's list of samples. To add one: capture its screens into shots/, then add a block here.
+// WHATSAPP: digits only with country code, e.g. '923001234567'. Leave empty to show "Copy my message" instead.
+export const WHATSAPP = '923141949269';
+export const INSTAGRAM = 'zyvenordigitalofficial';
+export const SAMPLES = [
+  {
+    id: 'naqshmira', name: 'Naqshmira', type: 'Clothing store', like: 'clothing store', key: 'naq', font: "'Public Sans'", weight: 680, track: '-0.03em', room: 560, roomM: 190,
+    url: 'https://zyvenordigital.github.io/naqshmira-store/', bg: '#9B0E68', ink: '#F6F5DC', btn: '#D3DE93', btnInk: '#3A0527',
+    line: 'An online store where the page takes the colour of the suit you choose.',
+    viewsLabel: 'Choose a suit',
+    views: [['gulnar', 'Gulnar', '#9B0E68', '#F6F5DC', '#D3DE93', '#3A0527'], ['neelam', 'Neelam', '#2C2F82', '#F0E4D2', '#DCC7A3', '#17183F'], ['sabz', 'Sabz', '#3E6B4A', '#F8F2E3', '#E9D9B4', '#1C3322'], ['kesar', 'Kesar', '#F0A010', '#2B1A06', '#2B1A06', '#FFE9BF'], ['raat', 'Raat', '#2B2B30', '#E8E6EE', '#B9B7C6', '#1B1B1F']],
+    can: ['Filter 12 products by type, new or sale', 'See fabrics up close and choose a size', 'Get the order written as a WhatsApp message'],
+    test: 'Add a suit to the bag, fill in any name and city, and read the order message it writes.',
+    open: 'Open the clothing store',
+  },
+  {
+    id: 'parat', name: 'Parat', type: 'Bakery', like: 'bakery website', key: 'par', font: "'Rozha One'", weight: 400, track: '0', room: 900, roomM: 210,
+    url: 'https://zyvenordigital.github.io/parat-bakery/', bg: '#EBA6AB', ink: '#4A0C22', btn: '#4A0C22', btnInk: '#FFF6F1',
+    line: 'A 3D cake that opens layer by layer as you scroll.',
+    viewsLabel: 'Move through the page',
+    views: [['whole', 'The cake'], ['layers', 'Inside it'], ['candles', 'Candles lit'], ['design', 'Design your own']],
+    can: ['Turn the cake and look at all seven layers', 'Design a cake and see its price change', 'Send the order on WhatsApp'],
+    test: 'Scroll slowly to the candles and blow them out. Then write a message on your own cake.',
+    open: 'Open the bakery',
+  },
+];
