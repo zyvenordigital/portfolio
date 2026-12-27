@@ -4,6 +4,7 @@ import { SAMPLES, WHATSAPP, INSTAGRAM } from './samples.mjs';
 const b64 = (p) => rd(p).toString('base64'), meta = JSON.parse(rd('shots/meta.json'));
 const font = (n, w, p) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64('node_modules/' + p)}) format('woff2')}`;
 const shot = (k) => `data:image/webp;base64,${b64(`shots/${k}.webp`)}`;
+const LOGO = rd('logo.svg', 'utf8').match(/ d="([^"]+)"/)[1];
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // A real capture of the live site, with the site name set as live text in the same place.
 const screen = (s, view, d, first) => { const m = meta[`${s.key}-${view}-${d}`], W = m.w;
@@ -34,7 +35,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101C4C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101C4C'/%3E%3Cpath d='M9 9h14L9 23h14' fill='none' stroke='%23fff' stroke-width='3.500'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><rect width='150' height='150' rx='26' fill='#F3F3EB'/><g transform='translate(75 75) scale(1.3) translate(-75 -74.8)'><path d='${LOGO}' fill='#244ADD' stroke='#244ADD' stroke-width='2' stroke-linejoin='round'/></g></svg>`)}">
 <style>
 ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
@@ -51,7 +52,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{out
 .screen.d{border-radius:clamp(6px,.8vw,12px);box-shadow:0 24px 60px rgb(0 0 0/.28)}.screen.m{border-radius:clamp(14px,1.8vw,26px);border:clamp(4px,.5vw,7px) solid #0b0b0f;box-shadow:0 20px 50px rgb(0 0 0/.35)}
 
 .open{min-height:min(100svh,980px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 clamp(28px,4vw,72px);overflow:hidden}
-.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad)}.top strong{font-size:22px;letter-spacing:-.02em}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad)}.top strong{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-.02em;line-height:1}.top svg{height:30px;width:auto;fill:#fff;stroke:#fff;stroke-width:2;stroke-linejoin:round}.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
 .say{padding:20px 0 64px var(--pad);align-self:center}h1{font-size:clamp(46px,6.3vw,116px)}.say>p{margin:22px 0 28px;font-size:20px;max-width:30ch}
 label{display:block;font-weight:700;margin-bottom:8px}.name{display:block;width:100%;max-width:460px;min-height:68px;padding:0 20px;border:0;border-radius:10px;background:#fff;color:var(--navy);font-size:26px;font-weight:500;letter-spacing:-.01em}.name::placeholder{color:#5c6485;opacity:1}
 .hint{margin-top:10px;min-height:27px;font-size:16px}
@@ -70,15 +71,16 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
 
 @media(max-width:900px){.about{grid-template-columns:1fr 1fr}.about>:first-child{grid-column:1/-1}}
 @media(max-width:760px){
-.open{display:block;min-height:0}.top{padding-block:12px}.say{padding:18px var(--pad) 0}h1{font-size:clamp(44px,13.4vw,72px)}.say>p{margin:14px 0 20px;font-size:18px}.name{max-width:none;min-height:60px;font-size:22px}
+.open{display:block;min-height:0}.top{padding-block:14px}.top strong{font-size:20px;gap:10px}.top svg{height:26px}.say{padding:18px var(--pad) 0}h1{font-size:clamp(44px,13.4vw,72px)}.say>p{margin:14px 0 20px;font-size:18px}.name{max-width:none;min-height:60px;font-size:22px}
 .stage{margin:14px -34% 0 var(--pad);padding-bottom:44px}.stage .m{left:auto;right:36%;width:27%}
 .band{padding-inline:0}.show,.flip .show{display:block;position:relative;padding:0 var(--pad) 0}.show .m,.flip .show .m{width:min(64%,270px);margin:-22px auto 0;position:relative}.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:var(--pad);gap:4px 20px}.views>*{flex:none}.views span{display:none}.about{grid-template-columns:1fr;padding-inline:var(--pad)}
 .make dl div,.ask{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+@media(max-width:370px){.top{gap:10px}.top strong{font-size:17px;gap:8px;white-space:nowrap}.top svg{height:22px}.top a{font-size:16px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="open"><div class="top"><strong>Zyvenor Digital</strong><a href="#ask">Ask for a website</a></div>
+<header class="open"><div class="top"><strong><svg viewBox="32 33.600 86 82.400" aria-hidden="true"><path d="${LOGO}"/></svg>Zyvenor Digital</strong><a href="#ask">Ask for a website</a></div>
 <div class="say"><h1>See your name on our work</h1><p>${words[SAMPLES.length]} working websites you can open and test today.</p>
 <label for="name">Your business name</label><input class="name" id="name" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Type it here"><p class="hint" id="hint" role="status">It appears on every screen below.</p></div>
 <div class="stage" data-sample-static>${screen(A, 'gulnar', 'd', true)}${screen(B, 'whole', 'm', true)}</div></header>
