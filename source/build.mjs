@@ -1,28 +1,28 @@
-// Builds one self-contained file: dist/index.html. Run: node build.mjs
-import { readFileSync as rd, writeFileSync, mkdirSync } from 'node:fs';
+// Builds dist/index.html and dist/shots/. Run: node build.mjs
+import { readFileSync as rd, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs';
 import { SAMPLES, WHATSAPP, INSTAGRAM } from './samples.mjs';
 const b64 = (p) => rd(p).toString('base64'), meta = JSON.parse(rd('shots/meta.json'));
 const font = (n, w, p) => `@font-face{font-family:'${n}';font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64('node_modules/' + p)}) format('woff2')}`;
-const shot = (k) => `data:image/webp;base64,${b64(`shots/${k}.webp`)}`;
+const used = new Set(), shot = (k) => { used.add(k); return `shots/${k}.webp`; };
 const LOGO = rd('logo.svg', 'utf8').match(/ d="([^"]+)"/)[1];
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // A real capture of the live site, with the site name set as live text in the same place.
 const screen = (s, view, d, first) => { const m = meta[`${s.key}-${view}-${d}`], W = m.w;
-  return `<div class="screen ${d}" data-screen="${d}" style="aspect-ratio:${W}/${m.vh}"><img src="${shot(`${s.key}-${view}-${d}`)}" width="${W}" height="${m.vh}" alt="${esc(s.name)} ${d === 'd' ? 'on a computer' : 'on a phone'}"><b class="mark" data-name="${esc(s.name)}" data-max="${d === 'd' ? s.room : s.roomM}" style="left:${m.x / W * 100}%;top:${(m.y + m.h / 2) / m.vh * 100}%;--fs:${m.size / W * 100};color:${m.color};font-family:${s.font},sans-serif;font-weight:${s.weight};letter-spacing:${s.track}">${esc(s.name)}</b></div>`; };
+  return `<div class="screen ${d}" data-screen="${d}" style="aspect-ratio:${W}/${m.vh}"><img src="${shot(`${s.key}-${view}-${d}`)}" width="${W}" height="${m.vh}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} alt="${esc(s.name)} ${d === 'd' ? 'on a computer' : 'on a phone'}"><b class="mark" data-name="${esc(s.name)}" data-max="${d === 'd' ? s.room : s.roomM}" style="left:${m.x / W * 100}%;top:${(m.y + m.h / 2) / m.vh * 100}%;--fs:${m.size / W * 100};color:${m.color};font-family:${s.font},sans-serif;font-weight:${s.weight};letter-spacing:${s.track};${s.style || ''}">${esc(s.name)}</b></div>`; };
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
-const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
+const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" data-cat="${s.cat}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
 <div class="show">${screen(s, s.views[0][0], 'd')}${screen(s, s.views[0][0], 'm')}</div>
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
 <div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}"${s.takesName ? ' data-named' : ''} target="_blank" rel="noopener">${s.open}</a></div>
 <div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
-const [A, B] = SAMPLES;
+const by = (id) => SAMPLES.find((s) => s.id === id), A = by('shaandar'), B = by('zargul'), cats = [...new Set(SAMPLES.map((s) => s.cat))];
 const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c]) => [v, { c, d: { src: shot(`${s.key}-${v}-d`), color: meta[`${s.key}-${v}-d`].color }, m: { src: shot(`${s.key}-${v}-m`), color: meta[`${s.key}-${v}-m`].color } }])) })) };
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a clothing store, a 3D bakery and a 3D juice bar. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: groom and menswear, 3D jewellery, 3D running shoes, a 3D juice bar, a 3D bakery and a clothing store, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -40,6 +40,9 @@ const html = `<!DOCTYPE html>
 ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
 ${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2')}
+${font('Tenor Sans', '400', '@fontsource/tenor-sans/files/tenor-sans-latin-400-normal.woff2')}
+${font('Rakkas', '400', '@fontsource/rakkas/files/rakkas-latin-400-normal.woff2')}
+${font('Archivo', '100 900;font-style:italic;font-stretch:62% 125%', '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2')}
 ${font('Lalezar', '400', '@fontsource/lalezar/files/lalezar-latin-400-normal.woff2')}
 :root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -59,6 +62,7 @@ label{display:block;font-weight:700;margin-bottom:8px}.name{display:block;width:
 .hint{margin-top:10px;min-height:27px;font-size:16px}
 .stage{position:relative;align-self:center;margin-right:calc(-1*clamp(0px,7vw,140px));padding-bottom:64px}.stage .d{width:100%}.stage .m{position:absolute;left:-5%;bottom:0;width:25%}
 
+.cats{background:#fff;color:var(--navy);padding:14px var(--pad);display:flex;flex-wrap:wrap;gap:4px 10px;position:sticky;top:0;z-index:5}.cats button{background:none;border:0;min-height:46px;padding:0 16px;border-radius:10px;font-size:18px;font-weight:500}.cats button:hover{background:#101c4c14}.cats [aria-pressed=true]{background:var(--navy)!important;color:#fff}[hidden]{display:none!important}.band{scroll-margin-top:74px}@media(max-width:760px){.band{scroll-margin-top:62px}}
 .band{background:var(--bg);color:var(--fg);padding:clamp(56px,7vw,120px) var(--pad);transition:background .45s,color .45s}
 .show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.2885fr);gap:clamp(12px,2vw,32px);align-items:stretch;max-width:1500px;margin:auto}.flip .show{grid-template-columns:minmax(0,.2885fr) minmax(0,1fr)}.flip .show .m{order:-1}
 .views{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin:26px auto 0;max-width:1500px}.views span{font-weight:700;margin-right:4px}.views button{background:none;border:0;padding:0;min-height:46px;font-size:19px;color:inherit}.views button:hover,.views [aria-pressed=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.views [aria-pressed=true]{font-weight:700}
@@ -72,6 +76,7 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
 
 @media(max-width:900px){.about{grid-template-columns:1fr 1fr}.about>:first-child{grid-column:1/-1}}
 @media(max-width:760px){
+.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:8px}.cats button{flex:none;padding:0 13px}
 .open{display:block;min-height:0}.top{padding-block:14px}.top strong{font-size:20px;gap:10px}.top svg{height:26px}.say{padding:18px var(--pad) 0}h1{font-size:clamp(44px,13.4vw,72px)}.say>p{margin:14px 0 20px;font-size:18px}.name{max-width:none;min-height:60px;font-size:22px}
 .stage{margin:14px -34% 0 var(--pad);padding-bottom:44px}.stage .m{left:auto;right:36%;width:27%}
 .band{padding-inline:0}.show,.flip .show{display:block;position:relative;padding:0 var(--pad) 0}.show .m,.flip .show .m{width:min(64%,270px);margin:-22px auto 0;position:relative}.views{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:var(--pad);gap:4px 20px}.views>*{flex:none}.views span{display:none}.about{grid-template-columns:1fr;padding-inline:var(--pad)}
@@ -84,8 +89,9 @@ footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-betwee
 <header class="open"><div class="top"><strong><svg viewBox="32 33.600 86 82.400" aria-hidden="true"><path d="${LOGO}"/></svg>Zyvenor Digital</strong><a href="#ask">Ask for a website</a></div>
 <div class="say"><h1>See your name on our work</h1><p>${words[SAMPLES.length]} working websites you can open and test today.</p>
 <label for="name">Your business name</label><input class="name" id="name" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Type it here"><p class="hint" id="hint" role="status">It appears on every screen below.</p></div>
-<div class="stage" data-sample-static>${screen(A, 'gulnar', 'd', true)}${screen(B, 'whole', 'm', true)}</div></header>
+<div class="stage" data-sample-static>${screen(A, 'mehndi', 'd', true)}${screen(B, 'ring', 'm', true)}</div></header>
 <main>
+<div class="cats" id="cats" role="group" aria-label="Choose a kind of business"><button type="button" data-c="" aria-pressed="true">All</button>${cats.map((c) => `<button type="button" data-c="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
 ${SAMPLES.map(band).join('\n')}
 <section class="make" aria-labelledby="mk"><h2 id="mk">How we make yours</h2><dl>
 <div><dt>Tell us about the business</dt><dd>What you sell, who buys it, and what a visitor should do first: order, book or call.</dd></div>
@@ -109,15 +115,17 @@ const draw=()=>{const n=clean(name.value);$$('.mark').forEach(m=>{m.textContent=
 name.addEventListener('input',()=>{draw();try{const u=new URL(location.href);clean(name.value)?u.searchParams.set('for',clean(name.value)):u.searchParams.delete('for');history.replaceState(null,'',u)}catch{}});
 name.addEventListener('keydown',e=>{if(e.key==='Enter'){name.blur();$('.band').scrollIntoView()}});
 $$('.band').forEach(b=>{const s=D.samples.find(x=>x.id===b.dataset.sample);b.addEventListener('click',e=>{const k=e.target.closest('[data-view]');if(!k)return;const v=s.views[k.dataset.view];$$('[data-view]',b).forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.screen',b).forEach(x=>{const o=v[x.dataset.screen];$('img',x).src=o.src;$('.mark',x).style.color=o.color});['--bg','--fg','--btn','--btn-ink'].forEach((p,i)=>v.c[i]&&b.style.setProperty(p,v.c[i]))})});
+const flips=()=>$$('.band:not([hidden])').forEach((b,i)=>b.classList.toggle('flip',i%2===1));
+$('#cats').addEventListener('click',e=>{const k=e.target.closest('[data-c]');if(!k)return;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.band').forEach(b=>{b.hidden=!!k.dataset.c&&b.dataset.cat!==k.dataset.c});flips();$$('.mark').forEach(fit);if($('#cats').getBoundingClientRect().top<=0)scrollTo({top:$('main').offsetTop})});
 $$('[name=liked]').forEach(r=>r.addEventListener('change',message));
 if(!D.wa)$('#send').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#done').textContent='Copied. Now paste it in your WhatsApp chat with us.'}catch{getSelection().selectAllChildren($('#msg'));$('#done').textContent='The message is selected. Copy it, then paste it in WhatsApp.'}});
 // Personal links: add ?for=Sana%20Bakery&show=parat to open with a name filled in and that sample first.
 const q=new URLSearchParams(location.search);if(q.get('for'))name.value=clean(q.get('for'));
-const first=q.get('show')&&document.getElementById(q.get('show'));if(first?.matches('.band')){$('main').prepend(first);const r=$('[name=liked][value="'+first.id+'"]');if(r)r.checked=true}
+const first=q.get('show')&&document.getElementById(q.get('show'));if(first?.matches('.band')){$('#cats').after(first);flips();const r=$('[name=liked][value="'+first.id+'"]');if(r)r.checked=true}
 draw();document.fonts?.ready.then(draw);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;$$('.mark').forEach(fit)}});
 }
 </script>
 </body>
 </html>
 `;
-mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); console.log((html.length / 1e6).toFixed(2) + ' MB');
+rmSync('dist', { recursive: true, force: true }); mkdirSync('dist/shots', { recursive: true }); for (const k of used) copyFileSync(`shots/${k}.webp`, `dist/shots/${k}.webp`); writeFileSync('dist/index.html', html); console.log((html.length / 1e6).toFixed(2) + ' MB');

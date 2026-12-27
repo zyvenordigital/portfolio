@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `naqshmira`, `parat` or `thandak`. Use `%20` for spaces.
+`show` can be `shaandar`, `zargul`, `raftaar`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
 
 ## Thandak, the 3D juice bar
 
@@ -21,11 +21,24 @@ To print a shop's name on every glass, add it to the link:
 
 Drinks, prices, colours and WhatsApp numbers are in the block marked `content` in `thandak/index.html`.
 
+## Samples kept in this repository
+
+| Folder | Business | Main idea |
+|---|---|---|
+| `shaandar/` | Groom and menswear | Drag across one outfit to change the wedding event |
+| `zargul/` | Jewellery | Tap a piece in the photo and turn it in 3D |
+| `raftaar/` | Shoes | A 3D shoe goes from dawn to a wet night road as you scroll |
+| `thandak/` | Juice bar | Tip the 3D glass to pour the next drink |
+
+Each one takes a shop's name in its link: `?for=Shop%20Name`. Prices, products and WhatsApp numbers are in the block marked `content` in each `index.html`.
+
+The photographs in Shaandar, Zargul and Raftaar were made with an AI image tool. The 3D shoe in Raftaar is "Materials Variants Shoe" by Shopify, CC BY 4.0, changed.
+
 ## Add a sample
 
 1. In `source/`, run `npm install`.
 2. Put the new screens in `source/shots/` and add a block in `source/samples.mjs`.
-3. Run `node build.mjs`, then copy `source/dist/index.html` over `index.html`.
+3. Run `node build.mjs`, then copy everything in `source/dist/` to the top of the repository.
 
 The sample businesses are concepts. Their products and prices are invented.
-Fonts: Familjen Grotesk, Public Sans, Rozha One, Lalezar and Albert Sans, SIL Open Font License.
+Fonts: Familjen Grotesk, Public Sans, Rozha One, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans and Archivo, SIL Open Font License.

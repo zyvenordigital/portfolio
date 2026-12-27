@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaandar, one wardrobe for the whole wedding</title>
+<meta name="description" content="Drag across the outfit to go from Mehndi to Barat to Walima. Plan the measuring date, dress the family and order on WhatsApp. A sample menswear website by Zyvenor Digital.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5a0b16">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/shaandar/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/shaandar/">
+<meta property="og:title" content="One wardrobe for the whole wedding"><meta property="og:description" content="Drag across the outfit to go from Mehndi to Barat to Walima.">
+<meta property="og:image" content="https://zyvenordigital.github.io/portfolio/shaandar/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="img/mehndi.webp" as="image"><link rel="preload" href="fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rakkas;src:url(fonts/rakkas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Instrument;font-weight:400 700;src:url(fonts/instrument.woff2) format("woff2");font-display:swap}
+:root{--bg:#a3650c;--deep:#4a2600;--on:#fff4d8;--ink:#1c1413;--pad:clamp(18px,4vw,64px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Instrument,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,fieldset,legend{margin:0;padding:0;border:0}ul{list-style:none}
+h1,h2,.big{font-family:Rakkas,Georgia,serif;font-weight:400;line-height:.98;text-wrap:balance}h2{font-size:clamp(42px,5.6vw,84px)}h3{font-size:19px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}img{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;background:var(--b,var(--deep));color:var(--c,var(--on));font-weight:650;text-decoration:none;text-align:center;transition:background .4s}.btn:hover{text-decoration:underline;text-underline-offset:5px}
+.off{opacity:.45;pointer-events:none}
+.in{width:100%;min-height:50px;border:1.5px solid #1c141366;background:#fff;color:var(--ink);padding:0 12px;border-radius:0;font-size:17px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+.stage{position:relative;height:max(100svh,660px);overflow:hidden;background:var(--bg);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.w{position:absolute;inset:0;overflow:hidden;background:var(--wb);visibility:hidden}.w.on{visibility:visible}
+.fr{position:absolute;top:-2.6%;left:50%;aspect-ratio:3/2;width:max(100vw,162svh);transform:translateX(-50%)}
+.fr img{position:absolute;top:0;height:100%;pointer-events:none}.fr .bg{left:0;width:100%;object-fit:cover}.fr .cut{left:33.3333%;width:33.3334%;z-index:2}
+.word{position:absolute;left:50%;top:41%;transform:translate(calc(-50% + var(--mx,0px)),-50%);font:400 var(--fs)/.8 Rakkas,serif;color:var(--wc);white-space:nowrap;z-index:1;pointer-events:none}
+.w .fr .cut{filter:none}
+.info{position:absolute;left:0;bottom:0;z-index:3;width:min(430px,36vw);background:var(--wd);color:var(--wo);padding:26px 28px 28px var(--pad);display:grid;gap:8px;cursor:auto}
+.info h2{font-size:clamp(28px,2.7vw,40px)}.info .btn{--b:var(--wo);--c:var(--wd);justify-self:start;margin-top:8px}.info p{max-width:36ch}.info b{font-size:20px;font-variant-numeric:tabular-nums}
+#line{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;z-index:4;pointer-events:none;left:var(--x,50%)}
+#line button{position:absolute;top:71%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;background:#fff;color:#1c1413;pointer-events:auto;cursor:ew-resize;display:grid;place-items:center;touch-action:none}
+#line svg{width:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;gap:28px;padding:14px var(--pad);color:#fff;cursor:auto;background:linear-gradient(#0009,#0000)}
+.nav a{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav .brand{font:400 34px/1 Rakkas,serif;margin-right:auto}
+.tabs{position:absolute;right:0;bottom:0;z-index:5;display:flex;background:#fff;color:var(--ink);cursor:auto}
+.tabs button{border:0;background:none;min-height:64px;padding:0 clamp(14px,1.8vw,28px);font-weight:650}.tabs button:hover{background:#1c141312}.tabs [aria-pressed=true]{background:var(--ink)!important;color:#fff}
+.h1{position:absolute;z-index:5;left:var(--pad);top:88px;color:#fff;pointer-events:none;max-width:min(340px,28vw);text-shadow:0 2px 26px #0007}.h1 h1{font-size:clamp(30px,2.7vw,46px)}
+@media(max-width:820px){
+ .nav .o{display:none}.stage{height:auto;min-height:max(100svh,700px)}
+ .fr{top:100px;width:auto;height:calc(100% - 396px)}.w{background:none}.w.dim .info{visibility:hidden}.nav{background:var(--deep);height:100px;align-items:flex-start;padding-top:6px}#line{top:100px}
+ .word{top:41%}.h1{top:58px;z-index:7;max-width:none;right:0;text-shadow:none}.h1 h1{font-size:min(6vw,30px);white-space:nowrap}
+ .info{width:100%;height:232px;padding:18px var(--pad);align-content:start;gap:4px}.info h2{font-size:30px}.info .btn{margin-top:6px;justify-self:stretch}
+ .tabs{left:0;right:0;bottom:232px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:1 0 auto;padding:0 15px}#line{bottom:296px}#line button{top:80%}
+}
+</style>
+</head>
+<body>
+<section class="stage" id="top" aria-label="Five wedding looks">
+<div id="ws"></div>
+<div class="h1"><h1>One wardrobe for the whole wedding</h1></div>
+<div id="line"><button type="button" id="grip" aria-label="Show the next event"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="m9 4-6 6 6 6M21 4l6 6-6 6"/></svg></button></div>
+<header class="nav"><a class="brand" href="#top" data-brand>Shaandar</a><a class="o" href="#set">The set</a><a class="o" href="#plan">Dates</a><a class="o" href="#family">Family</a><a href="#order">Order<span id="n"></span></a></header>
+<div class="tabs" id="tabs" role="group" aria-label="Choose an event"></div>
+</section>
+<main>
+<style>
+#set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg);transition:background .5s;color:var(--ink)}
+#set .pic{position:relative;min-height:680px}#set .pic img{position:absolute;inset:4% 0 0;width:100%;height:92%;object-fit:contain}
+#set .t{background:#fff;padding:clamp(56px,7vw,110px) var(--pad);align-content:center;display:grid;gap:22px}
+.pc label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid #1c141326;cursor:pointer;align-items:center}.pc input{width:24px;height:24px;margin:0;accent-color:var(--deep)}.pc small{grid-column:2;font-size:15px}.pc b{font-variant-numeric:tabular-nums}
+.tot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.tot .big{font-size:44px}
+#plan{background:var(--deep);color:var(--on);transition:background .5s,color .5s;padding:clamp(60px,8vw,120px) var(--pad)}
+.pt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 60px;align-items:end}.pt label{font-weight:650;display:grid;gap:8px}.pt p{margin-top:16px;max-width:44ch;font-size:18px}
+#days{display:grid;grid-template-columns:21fr 7fr 4fr 3fr;margin-top:48px}
+#days li{border-top:10px solid var(--on);padding:18px 14px 0 0;position:relative}#days li:last-child{border-color:var(--bg)}#days li::before{content:"";position:absolute;left:0;top:-21px;width:32px;height:32px;border-radius:50%;background:var(--on)}#days li:last-child::before{background:var(--bg)}
+#days .big{display:block;font-size:clamp(26px,2.5vw,38px);margin:12px 0 6px}#warn{margin-top:30px;font-weight:650}
+#family{padding:clamp(60px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,100px);align-items:start}#family>div>p{margin-top:16px;max-width:34ch;font-size:18px}
+.pp{display:grid;gap:12px}.pp li{display:grid;grid-template-columns:74px minmax(0,1.1fr) minmax(0,1.3fr) 142px 44px;gap:10px;align-items:center;background:#f3f0ee;padding:10px}.pp img{width:74px;height:96px;object-fit:cover;object-position:50% 12%;background:var(--k)}.pp .x{width:44px;height:44px;border:0;background:#1c141314;font-size:20px}
+.pf{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;align-items:center}.btn.l{--b:#1c141314;--c:var(--ink)}
+#fit{background:#8fb9bf;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;padding:0 var(--pad);align-items:center;overflow:hidden}
+#fit .d{position:relative;aspect-ratio:512/760;max-height:860px;justify-self:center;width:min(100%,560px);overflow:hidden;align-self:end}#fit .d img{width:100%;position:absolute;top:0}#fit svg{position:absolute;top:0;left:0;width:100%}#fit line{stroke:#1c1413;stroke-width:3;opacity:.4;transition:opacity .2s}#fit line.on{stroke:#b3122b;stroke-width:6;opacity:1}
+#fit .t{padding:clamp(56px,7vw,110px) 0}#fit .t p{margin:16px 0 22px;max-width:40ch;font-size:18px}.ms{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ms label{font-weight:650;display:grid;gap:6px}
+#order{padding:clamp(60px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,100px)}#order>div>p{margin-top:16px;max-width:34ch;font-size:18px}
+#lines li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:4px 14px;padding:12px 0;border-bottom:1px solid #1c141326;align-items:center}#lines small{display:block;font-size:15px}#lines .x{width:44px;height:44px;border:0;background:#1c141314;font-size:20px}
+.f{display:grid;gap:14px;margin-top:20px}.f label{font-weight:650;display:grid;gap:6px}
+#yours{background:#1c1413;color:#fff;padding:clamp(56px,7vw,100px) var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 60px;align-items:end}#yours p{margin-top:14px;max-width:44ch}#yours label{font-weight:650;display:grid;gap:8px;margin-bottom:12px}#yours h2{font-size:clamp(36px,4.4vw,64px)}
+.go{display:flex;gap:10px;flex-wrap:wrap}#yours .btn{--b:#fff;--c:#1c1413}#yours .btn.l{--b:#ffffff24;--c:#fff}
+footer{background:#1c1413;color:#fff;border-top:1px solid #fff3;padding:24px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:16px}footer p{max-width:74ch}footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:820px){#set,.pt,#family,#fit,#order,#yours{grid-template-columns:minmax(0,1fr)}#set .pic{min-height:460px}#days{grid-template-columns:1fr;margin-top:32px}#days li{border-top:0;border-left:8px solid var(--on);padding:0 0 26px 26px}#days li:last-child{border-left-color:transparent}#days li::before{left:-20px;top:0}.pp li{grid-template-columns:64px minmax(0,1fr) 44px}.pp img{width:64px;grid-row:span 3;height:150px}.pp select{grid-column:2}.pp .x{grid-column:3;grid-row:1}#fit .d{order:2;max-height:520px;width:min(100%,350px)}#fit .t{padding-bottom:10px}.f .btn,.go .btn,.tot .btn{width:100%}}
+</style>
+<section id="set"><div class="pic"><img id="sp" src="img/mehndi-cut.webp" width="512" height="1024" alt=""></div><div class="t"><h2 id="st"></h2><p id="sd"></p><div class="pc" id="pc"></div><div class="tot"><span class="big" id="sv"></span><button class="btn" type="button" id="sadd">Add to order</button></div></div></section>
+<section id="plan"><div class="pt"><div><h2>When should you be measured?</h2><p>Give us the date of the <span id="pe"></span>. We count back the stitching days for this outfit.</p></div><label>Date of the event<input class="in" type="date" id="date"></label></div><ul id="days"></ul><p id="warn" role="status"></p></section>
+<section id="family"><div><h2>Dress the whole family</h2><p>Add the father, brothers and friends, and choose what each one wears. They all go into one order.</p></div><div><ul class="pp" id="pp"></ul><div class="pf"><button class="btn l" type="button" id="more">Add a person</button><span><b class="big" style="font-size:36px;margin-right:16px" id="ft"></b><button class="btn" type="button" id="fadd">Add family to order</button></span></div></div></section>
+<section id="fit"><div class="d"><img src="img/eid-cut.webp" width="512" height="1024" alt="White shalwar kameez with a grey waistcoat, showing where to measure" loading="lazy"><svg viewBox="0 0 512 1024" aria-hidden="true"><line id="l-Shoulder" x1="148" y1="147" x2="362" y2="147"/><line id="l-Chest" x1="150" y1="232" x2="358" y2="232"/><line id="l-Sleeve" x1="376" y1="150" x2="424" y2="438"/><line id="l-Length" x1="256" y1="112" x2="256" y2="652"/></svg></div>
+<div class="t"><h2>Four measurements, in inches</h2><p>Tap a box to see where to measure. Not sure? Leave them empty and ask us to visit you.</p><div class="ms" id="ms"></div></div></section>
+<section id="order"><div><h2>Your order</h2><p>It opens as a ready-written WhatsApp message. You check it and press send.</p></div><div><ul id="lines"></ul><div class="f"><div class="tot"><span>Total</span><span class="big" id="total"></span></div><label>Your name<input class="in" id="who" autocomplete="name" maxlength="40"></label><label>City<input class="in" id="city" autocomplete="address-level2" maxlength="40"></label><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a></div></div></section>
+<section id="yours"><div><h2>Do you sell or stitch menswear?</h2><p>This is a sample website by Zyvenor Digital. Type your shop's name to see it on the page, then tell us you want one.</p></div><div><label>Your shop's name<input class="in" id="shop" maxlength="20" autocomplete="organization" spellcheck="false"></label><div class="go"><a class="btn" id="want" target="_blank" rel="noopener">I want this website</a><button class="btn l" type="button" id="copy">Copy the link with my name</button></div></div></section>
+</main>
+<footer><p>Shaandar is a concept shop. Its outfits, prices and stitching times are samples, and the photographs were made for this sample. The website is real and works.</p><a href="https://zyvenordigital.github.io/portfolio/">See more of our work</a></footer>
+<script>
+{
+/* ---------- content: change outfits, prices, days and numbers here ---------- */
+const SHOP='Shaandar',SHOP_WA='',ZYVENOR_WA='923141949269';
+// bg wall, deep dark tone, on light text, wc the big word, fs size of the word (computer, phone), days needed for stitching, fitting before, ready before
+const L=[
+ {id:'mehndi',e:'Mehndi',n:'Mustard kurta, green velvet',d:'Raw silk kurta under a velvet waistcoat with gold thread.',bg:'#c98516',deep:'#0f3a2a',on:'#fff0c9',wc:'#ffe3a3',fs:[23,31],days:[21,7,3],p:[['Raw silk kurta','Mustard, knee length',11500],['Straight trousers','Matching raw silk',4500],['Velvet waistcoat','Bottle green, embroidered',18500]]},
+ {id:'barat',e:'Barat',n:'Maroon velvet sherwani',d:'Zari on the collar and cuffs, with nine gold buttons.',bg:'#7d1523',deep:'#3d060d',on:'#ffe2b8',wc:'#e6b35a',fs:[25,33],days:[42,14,4],p:[['Velvet sherwani','Hand zari on collar and cuffs',68000],['Raw silk trousers','Ivory',5500]]},
+ {id:'walima',e:'Walima',n:'Midnight prince coat',d:'Wool and silk with a stand collar and covered buttons.',bg:'#a9bfca',deep:'#17264a',on:'#eef5fa',wc:'#1b2f5e',fs:[22.500,30],days:[28,10,3],p:[['Prince coat','Midnight blue wool and silk',36000],['Matching trousers','Same cloth',7500],['Pocket square','Ivory silk',1200]]},
+ {id:'eid',e:'Eid',n:'White cotton, grey waistcoat',d:'Crisp shalwar kameez with a light wool waistcoat.',bg:'#4fa6b5',deep:'#0c4450',on:'#f2fdff',wc:'#ffffff',fs:[36,46],days:[14,5,2],p:[['Shalwar kameez','White wash and wear cotton',7500],['Wool waistcoat','Charcoal grey',9500]]},
+ {id:'winter',e:'Winter',n:'Black kurta, camel shawl',d:'A plain black kurta with a hand-woven wool shawl.',bg:'#6b3a1a',deep:'#24110a',on:'#ffe6cc',wc:'#e2a264',fs:[23,31],days:[14,5,2],p:[['Black kurta','Wool blend, knee length',8500],['Black trousers','Same cloth',4000],['Wool shawl','Camel, hand-woven, fringed',14500]]}];
+const SIZES=['Small','Medium','Large','XL','To measure'],PEOPLE=['Groom','Father','Brother','Friend','Child'];
+/* ---------- page ---------- */
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},RS=n=>'Rs '+n.toLocaleString('en-PK'),sum=l=>l.p.reduce((a,b)=>a+b[2],0),N=L.length;
+let cur=0,nxt=1,dir=1,p=0,anim=0,brandN='',bag=[],on=L[0].p.map(()=>true),fam=[['Groom',1,'To measure'],['Father',2,'Large'],['Brother',0,'Medium']],meas={};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,st=$('top');
+const ws=L.map((l,i)=>{const w=el('div','w');w.style.cssText=`--wb:${l.bg};--wc:${l.wc};--wd:${l.deep};--wo:${l.on}`;const f=el('div','fr'),a=el('img','bg'),c=el('img','cut'),wd=el('div','word',l.e),n=el('div','info');a.src=`img/${l.id}.webp`;c.src=`img/${l.id}-cut.webp`;a.alt='';c.alt=`${l.n} on a tailor's stand`;wd.setAttribute('aria-hidden','true');f.append(a,wd,c);const b=el('a','btn','See the set');b.href='#set';n.append(el('h2','',l.n),el('p','',l.d),el('b','',RS(sum(l))),b);w.append(f,n);$('ws').append(w);
+ const t=el('button','',l.e);t.type='button';t.onclick=()=>to(i);$('tabs').append(t);return w});
+function words(){ws.forEach((w,i)=>w.querySelector('.word').style.setProperty('--fs',L[i].fs[innerWidth<=820?1:0]+'vw'))}
+function show(){ws.forEach((w,i)=>{w.classList.toggle('on',i===cur||(i===nxt&&p>0));w.style.zIndex=i===nxt?2:1;const ph=innerWidth<=820,tg=ph?w.firstChild:w;(ph?w:w.firstChild).style.clipPath='';w.classList.toggle('dim',i!==(p>.5?nxt:cur));tg.style.clipPath=i===nxt&&p<1?(()=>{let c=100-p*100;if(ph){const f=w.firstChild.offsetWidth,o=(f-innerWidth)/2;c=(o+(1-p)*innerWidth)/f*100}return dir>0?`inset(0 0 0 ${c}%)`:`inset(0 ${c}% 0 0)`})():'none';w.inert=i===cur?p>.6:!(i===nxt&&p>.6)});$('line').style.setProperty('--x',(dir>0?100-p*100:p*100)+'%');$('line').hidden=p<=0||p>=1}
+function settle(i){cur=i;p=0;nxt=(cur+1)%N;dir=1;show();skin()}
+function skin(){const l=L[cur],r=document.documentElement.style;r.setProperty('--bg',l.bg);r.setProperty('--deep',l.deep);r.setProperty('--on',l.on);document.querySelector('meta[name=theme-color]').content=l.deep;[...$('tabs').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===cur);if(i===cur&&innerWidth<=820){const T=$('tabs');T.scrollTo({left:b.offsetLeft-T.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}});
+ on=l.p.map(()=>true);$('sp').src=`img/${l.id}-cut.webp`;$('sp').alt=l.n;$('st').textContent=l.n;$('sd').textContent=l.d+' Buy the full set, or only the pieces you need.';$('pe').textContent=l.e;$('pc').textContent='';l.p.forEach(([n,d,c],i)=>{const a=el('label'),k=el('input');k.type='checkbox';k.checked=true;k.id='pc'+i;k.onchange=()=>{on[i]=k.checked;tot()};a.append(k,el('span','',n),el('b','',RS(c)),el('small','',d));$('pc').append(a)});tot();plan()}
+const tot=()=>{const v=L[cur].p.reduce((a,b,i)=>a+(on[i]?b[2]:0),0);$('sv').textContent=RS(v);$('sadd').classList.toggle('off',!v)};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function run(a,b,ms,done){cancelAnimationFrame(anim);if(still||location.hash==='#manual'){p=b;show();done&&done();return}const s=performance.now(),f=t=>{const k=Math.min(1,(t-s)/ms);p=a+(b-a)*ease(k);show();k<1?anim=requestAnimationFrame(f):done&&done()};anim=requestAnimationFrame(f)}
+function to(i){if(i===cur){run(p,0,350,()=>settle(cur));return}if(i!==nxt){p=0;dir=((i-cur+N)%N)<=N/2?1:-1;nxt=i}run(p,1,900*(1-p)+250,()=>settle(nxt))}
+/* drag the line, or anywhere on the picture */
+let x0=null,p0=0,moved=0;
+st.addEventListener('pointerdown',e=>{if(e.target.closest('a,.tabs,.info,.nav'))return;cancelAnimationFrame(anim);x0=e.clientX;p0=p;moved=0;st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(x0===null){if(e.pointerType==='mouse'&&!still)st.style.setProperty('--mx',(e.clientX/innerWidth-.5)*-34+'px');return}const d=(e.clientX-x0)/innerWidth;moved=Math.max(moved,Math.abs(d));let q=p0-d*dir;if(p0===0&&d!==0){const w=d<0?1:-1;if(w!==dir||p<=0){dir=w;nxt=(cur+w+N)%N}q=Math.abs(d)}if(q<0)q=0;p=Math.min(1,q);show()});
+const up=e=>{if(x0===null)return;const d=(e.clientX-x0)*dir;x0=null;if(moved<.012){if(e.target.closest?.('#grip')||document.elementFromPoint(e.clientX,e.clientY)?.closest('#grip'))to(nxt);return}const go=d<0?p>.18:p>.82;run(p,go?1:0,500,()=>settle(go?nxt:cur))};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',()=>{if(x0!==null){x0=null;run(p,0,300,()=>settle(cur))}});
+$('grip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();to(nxt)}};
+addEventListener('keydown',e=>{if(scrollY>innerHeight*.6||e.target.closest('input,select'))return;if(e.key==='ArrowRight')to((cur+1)%N);if(e.key==='ArrowLeft')to((cur-1+N)%N)});
+/* dates */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nice=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),back=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-n);
+function plan(){const l=L[cur],D=new Date($('date').value+'T00:00');if(isNaN(D))return;const today=new Date;today.setHours(0,0,0,0);const S=[['Measure by',l.days[0],'At the shop or at your home'],['Fitting',l.days[1],'Try it on and mark changes'],['Collect',l.days[2],'Pressed and packed'],[l.e,0,'Your event']];const U=$('days');U.textContent='';U.style.gridTemplateColumns=innerWidth>820?`${l.days[0]-l.days[1]}fr ${Math.max(l.days[1]-l.days[2],l.days[0]*.27)}fr ${l.days[0]*.27}fr ${l.days[0]*.25}fr`:'';S.forEach(([a,n,t])=>{const i=el('li');i.append(el('strong','',a),el('span','big',nice(back(D,n))),el('span','',t));U.append(i)});
+ const left=Math.round((back(D,l.days[0])-today)/864e5);$('warn').textContent=left>1?`You have ${left} days before we need your measurements.`:left>=0?'Send your measurements now to be safe.':`This is ${-left} days late for normal stitching. Message us and we will tell you honestly if we can do it.`}
+$('date').onchange=plan;{const t=new Date;$('date').min=iso(t);$('date').value=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()+60))}
+/* family */
+function family(){const U=$('pp');U.textContent='';let v=0;fam.forEach((f,i)=>{const l=L[f[1]],r=el('li'),m=el('img');r.style.setProperty('--k',l.bg);m.src=`img/${l.id}-cut.webp`;m.alt=l.n;v+=sum(l);const sel=(o,k,lab)=>{const s=el('select','in');s.setAttribute('aria-label',lab+', person '+(i+1));o.forEach((x,j)=>{const q=el('option','',x);q.value=k===1?j:x;s.append(q)});s.value=f[k];s.onchange=()=>{f[k]=k===1?+s.value:s.value;family()};return s};const x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Remove '+f[0]);x.onclick=()=>{fam.splice(i,1);family()};r.append(m,sel(PEOPLE,0,'Who'),sel(L.map(q=>q.e+': '+q.n),1,'Outfit'),sel(SIZES,2,'Size'),x);U.append(r)});$('ft').textContent=RS(v);$('fadd').classList.toggle('off',!fam.length)}
+$('more').onclick=()=>{fam.push(['Friend',cur,'Medium']);family()};const flash=(b,t)=>{b.textContent='Added';setTimeout(()=>b.textContent=t,1500)};
+$('fadd').onclick=e=>{fam.forEach(f=>{const l=L[f[1]];bag.push([`${f[0]}: ${l.n}`,`${l.e}, full set, ${f[2].toLowerCase()}`,sum(l)])});order();flash(e.target,'Add family to order')};
+$('sadd').onclick=e=>{const l=L[cur],k=l.p.filter((_,i)=>on[i]);bag.push([l.n,k.length===l.p.length?`${l.e}, full set`:`${l.e}, ${k.map(q=>q[0].toLowerCase()).join(', ')}`,k.reduce((a,b)=>a+b[2],0)]);order();flash(e.target,'Add to order')};
+['Shoulder','Chest','Sleeve','Length'].forEach(m=>{const l=el('label','',m),i=el('input','in');i.inputMode='decimal';i.maxLength=5;i.autocomplete='off';i.onfocus=()=>$('l-'+m).classList.add('on');i.onblur=()=>$('l-'+m).classList.remove('on');i.oninput=()=>{meas[m]=i.value.replace(/[^\d.]/g,'');order()};l.append(i);$('ms').append(l)});
+const brand=()=>brandN||SHOP;
+function order(){const U=$('lines');U.textContent='';let v=0;const t=[`Assalam o alaikum, I would like to order from ${brand()}:`];bag.forEach(([n,d,c],i)=>{v+=c;t.push(`- ${n} (${d}): ${RS(c)}`);const r=el('li'),a=el('div','',n),x=el('button','x','×');a.append(el('small','',d));x.type='button';x.setAttribute('aria-label','Remove '+n);x.onclick=()=>{bag.splice(i,1);order()};r.append(a,el('b','',RS(c)),x);U.append(r)});if(!v)U.append(el('li','','Nothing here yet. Add a set or your family above.'));else{t.push('Total: '+RS(v));const D=new Date($('date').value+'T00:00');if(!isNaN(D))t.push('Event date: '+D.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}const m=Object.entries(meas).filter(q=>q[1]);if(m.length)t.push('Measurements in inches: '+m.map(q=>q[0].toLowerCase()+' '+q[1]).join(', '));if($('who').value.trim())t.push('Name: '+$('who').value.trim());if($('city').value.trim())t.push('City: '+$('city').value.trim());
+ $('total').textContent=RS(v);$('n').textContent=bag.length?`\u00a0(${bag.length})`:'';$('wa').classList.toggle('off',!v);$('wa').setAttribute('aria-disabled',!v);$('wa').href=`https://wa.me/${SHOP_WA}?text=`+encodeURIComponent(t.join('\n'));$('want').href=`https://wa.me/${ZYVENOR_WA}?text=`+encodeURIComponent(`Assalam o Alaikum! I saw your wedding menswear website sample. I would like one like it for ${brandN||'my shop'}.`)}
+$('who').oninput=$('city').oninput=order;$('date').addEventListener('change',order);$('wa').onclick=e=>{if(!bag.length)e.preventDefault()};
+function name(v){brandN=v.replace(/\s+/g,' ').trim().slice(0,20);document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());document.title=brand()+', one wardrobe for the whole wedding';order()}
+$('shop').oninput=e=>name(e.target.value);$('copy').onclick=async e=>{const u=location.origin+location.pathname+(brandN?'?for='+encodeURIComponent(brandN):'');try{await navigator.clipboard.writeText(u);e.target.textContent='Link copied'}catch{e.target.textContent=u}setTimeout(()=>e.target.textContent='Copy the link with my name',2500)};
+words();let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;words();plan()}});settle(0);family();{const q=new URLSearchParams(location.search).get('for')||'';$('shop').value=q.slice(0,20);name(q)}
+/* open with the line resting on the middle of the outfit */
+Promise.all([...ws[0].querySelectorAll('img'),...ws[1].querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{document.documentElement.classList.add('ready');if(x0===null&&cur===0&&p===0)run(0,.5,1300)});
+window.lab={to,settle,set:(c,q)=>{settle(c);p=q;show()}};
+}
+</script>
+</body>
+</html>
