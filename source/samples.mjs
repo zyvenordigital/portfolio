@@ -34,4 +34,14 @@ export const SAMPLES = [
     test: 'Scroll slowly to the candles and blow them out. Then write a message on your own cake.',
     open: 'Open the bakery',
   },
+  {
+    id: 'thandak', name: 'Thandak', type: 'Juice bar and cafe', like: 'juice bar website', key: 'tha', font: "'Lalezar'", weight: 400, track: '0', room: 540, roomM: 160, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/thandak/', bg: '#ffb31a', ink: '#3d1400', btn: '#3d1400', btnInk: '#ffb31a',
+    line: 'Tip the glass and it refills with a new drink, in 3D.',
+    viewsLabel: 'Choose a drink',
+    views: [['mango', 'Mango', '#ffb31a', '#3d1400', '#3d1400', '#ffb31a'], ['rose', 'Rose', '#c81e56', '#fff1ee', '#fff1ee', '#c81e56'], ['mint', 'Mint', '#a9d62f', '#0f3315', '#0f3315', '#a9d62f'], ['coffee', 'Coffee', '#5b2c15', '#ffe8cb', '#ffe8cb', '#5b2c15'], ['jamun', 'Jamun', '#5a2a9c', '#f6eaff', '#f6eaff', '#5a2a9c'], ['pista', 'Pista', '#0e6b57', '#f1f8d8', '#f1f8d8', '#0e6b57']],
+    can: ['Swipe through six drinks and watch each one pour', 'Choose size, ice and sugar', 'Send the order on WhatsApp for pick up or delivery'],
+    test: 'Drag the glass sideways. Then type your shop\'s name and see it printed on the glass.',
+    open: 'Open the juice bar',
+  },
 ];

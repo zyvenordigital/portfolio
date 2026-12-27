@@ -13,17 +13,16 @@ const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
 <div class="show">${screen(s, s.views[0][0], 'd')}${screen(s, s.views[0][0], 'm')}</div>
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
-<div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}" target="_blank" rel="noopener">${s.open}</a></div>
+<div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}"${s.takesName ? ' data-named' : ''} target="_blank" rel="noopener">${s.open}</a></div>
 <div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
 const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id));
-const names = SAMPLES.map((s) => s.name), named = names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
 const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c], n) => [v, { c, d: { src: n ? shot(`${s.key}-${v}-d`) : '', color: meta[`${s.key}-${v}-d`].color }, m: { src: n ? shot(`${s.key}-${v}-m`) : '', color: meta[`${s.key}-${v}-m`].color } }])) })) };
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a 3D skincare store, a clothing store and a 3D bakery site. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a 3D skincare store, a clothing store, a 3D bakery and a 3D juice bar. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -42,6 +41,7 @@ ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/fil
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
 ${font('Gabarito', '400 900', '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2')}
 ${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2')}
+${font('Lalezar', '400', '@fontsource/lalezar/files/lalezar-latin-400-normal.woff2')}
 :root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -97,7 +97,7 @@ ${SAMPLES.map(band).join('\n')}
 <section class="ask" id="ask" aria-labelledby="ask-t"><div class="say2"><h2 id="ask-t">Want one like these?</h2><p>Choose the sample you liked. ${WHATSAPP ? 'We write the message, you press send.' : 'We write the message. Copy it and send it to us in your WhatsApp chat.'}</p></div>
 <div><fieldset class="pick"><legend>I liked</legend>${SAMPLES.map((s, i) => `<label><input type="radio" name="liked" value="${s.id}"${i ? '' : ' checked'}>${s.type}</label>`).join('')}<label><input type="radio" name="liked" value="other">Something different</label></fieldset>
 <p class="msg" id="msg"></p>${WHATSAPP ? '<a class="btn" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>' : '<button type="button" class="btn" id="send">Copy my message</button>'}<p class="done" id="done" role="status"></p></div>
-<footer><p>${named} are concept businesses we made up to show our work. The websites are real; their products and prices are samples.</p><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM}</a></footer></section>
+<footer><p>${new Intl.ListFormat('en-GB').format(SAMPLES.map((s) => s.name))} are concept businesses we made up to show our work. The websites are real; their products and prices are samples.</p><a href="https://www.instagram.com/${INSTAGRAM}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM}</a></footer></section>
 <script>
 {
 const D=${JSON.stringify(data)};
@@ -106,7 +106,7 @@ const name=$('#name'),clean=t=>t.replace(/\\s+/g,' ').trim().slice(0,24);
 // Shrinks a long name so that it stays clear of the menu, as it would on the real site.
 const fit=m=>{m.style.setProperty('--fit',1);const box=m.parentElement.clientWidth,W=m.parentElement.dataset.screen==='d'?1440:390,max=m.dataset.max/W*box;if(m.scrollWidth>max)m.style.setProperty('--fit',(max/m.scrollWidth).toFixed(3))};
 const message=()=>{const n=clean(name.value),id=$('[name=liked]:checked').value,s=D.samples.find(x=>x.id===id);const t='Assalam o Alaikum! '+(s?'I liked your '+s.like+' sample ('+s.name+'). ':'I have seen your samples. ')+(n?'I would like a website for '+n+'.':'I would like a website for my business.');$('#msg').textContent=t;$('#done').textContent='';if(D.wa)$('#send').href='https://wa.me/'+D.wa+'?text='+encodeURIComponent(t)};
-const draw=()=>{const n=clean(name.value);$$('.mark').forEach(m=>{m.textContent=n||m.dataset.name;fit(m)});$('#hint').textContent=n?'Scroll down to see '+n+' on each website.':'It appears on every screen below.';message()};
+const draw=()=>{const n=clean(name.value);$$('.mark').forEach(m=>{m.textContent=n||m.dataset.name;fit(m)});$$('[data-named]').forEach(a=>{const u=new URL(a.href);n?u.searchParams.set('for',n):u.searchParams.delete('for');a.href=u});$('#hint').textContent=n?'Scroll down to see '+n+' on each website.':'It appears on every screen below.';message()};
 name.addEventListener('input',()=>{draw();try{const u=new URL(location.href);clean(name.value)?u.searchParams.set('for',clean(name.value)):u.searchParams.delete('for');history.replaceState(null,'',u)}catch{}});
 name.addEventListener('keydown',e=>{if(e.key==='Enter'){name.blur();$('.band').scrollIntoView()}});
 $$('.band').forEach(b=>{const s=D.samples.find(x=>x.id===b.dataset.sample);$$('.screen',b).forEach(x=>{Object.values(s.views)[0][x.dataset.screen].src=$('img',x).src});b.addEventListener('click',e=>{const k=e.target.closest('[data-view]');if(!k)return;const v=s.views[k.dataset.view];$$('[data-view]',b).forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.screen',b).forEach(x=>{const o=v[x.dataset.screen];$('img',x).src=o.src;$('.mark',x).style.color=o.color});['--bg','--fg','--btn','--btn-ink'].forEach((p,i)=>v.c[i]&&b.style.setProperty(p,v.c[i]))})});
