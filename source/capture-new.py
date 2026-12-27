@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 META="()=>{const e=document.querySelector('.nav .brand'),r=e.getBoundingClientRect(),c=getComputedStyle(e),f=parseFloat(c.fontSize);const o={x:r.left,y:r.top+r.height/2-f/2,h:f,size:f,color:c.color};e.style.visibility='hidden';return o}"
 S={'zargul':('zar',{'photo':"0",'ring':"open('ring');lab.still(.1)",'bangle':"open('bangle');lab.still(0)",'jhumka':"open('jhumka');lab.still(0)"},"0"),
- 'shaandar':('sha',{'mehndi':"lab.set(0,.5)",'barat':"lab.settle(1)",'walima':"lab.settle(2)",'eid':"lab.settle(3)",'winter':"lab.settle(4)"},"lab.set(0,.5)"),
+ 'shaandar':('shd',{'mehndi':"lab.set(0,.5)",'barat':"lab.settle(1)",'walima':"lab.settle(2)",'eid':"lab.settle(3)",'winter':"lab.settle(4)"},"lab.set(0,.5)"),
  'raftaar':('raf',{'dawn':"lab.go(0)",'under':"lab.go(1)",'night':"lab.go(3)",'red':"lab.go(4,2)"},"lab.go(3)")}
 out=json.load(open('shots/meta.json'))
 with sync_playwright() as p:

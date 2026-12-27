@@ -4,7 +4,7 @@ export const WHATSAPP = '923141949269';
 export const INSTAGRAM = 'zyvenordigitalofficial';
 export const SAMPLES = [
   {
-    id: 'shaandar', cat: 'Clothing', name: 'Shaandar', type: 'Groom and menswear', like: 'groom and menswear website', key: 'sha', font: "'Rakkas'", weight: 400, track: '0', room: 420, roomM: 230, takesName: true,
+    id: 'shaandar', cat: 'Clothing', name: 'Shaandar', type: 'Groom and menswear', like: 'groom and menswear website', key: 'shd', font: "'Rakkas'", weight: 400, track: '0', room: 420, roomM: 230, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/shaandar/', bg: '#0f3a2a', ink: '#fff0c9', btn: '#fff0c9', btnInk: '#0f3a2a',
     line: 'Drag across one outfit and it changes from Mehndi to Barat to Walima.',
     viewsLabel: 'Choose an event',
