@@ -10,7 +10,16 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `naqshmira` or `parat`. Use `%20` for spaces.
+`show` can be `naqshmira`, `parat` or `thandak`. Use `%20` for spaces.
+
+## Thandak, the 3D juice bar
+
+Live at https://zyvenordigital.github.io/portfolio/thandak/ and kept in `thandak/`.
+
+To print a shop's name on every glass, add it to the link:
+`https://zyvenordigital.github.io/portfolio/thandak/?for=Shop%20Name`
+
+Drinks, prices, colours and WhatsApp numbers are in the block marked `content` in `thandak/index.html`.
 
 ## Add a sample
 
@@ -19,4 +28,4 @@ Add a client's name and the sample to show first:
 3. Run `node build.mjs`, then copy `source/dist/index.html` over `index.html`.
 
 The sample businesses are concepts. Their products and prices are invented.
-Fonts: Familjen Grotesk, Public Sans and Rozha One, SIL Open Font License.
+Fonts: Familjen Grotesk, Public Sans, Rozha One, Lalezar and Albert Sans, SIL Open Font License.
