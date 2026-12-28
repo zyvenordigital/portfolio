@@ -22,7 +22,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: groom and menswear, 3D jewellery, 3D running shoes, a 3D skincare store, a 3D juice bar, a 3D bakery and a clothing store, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: groom and menswear, 3D jewellery, 3D running shoes, a skincare store, a 3D juice bar, a 3D bakery and a clothing store, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -43,7 +43,6 @@ ${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-norm
 ${font('Tenor Sans', '400', '@fontsource/tenor-sans/files/tenor-sans-latin-400-normal.woff2')}
 ${font('Rakkas', '400', '@fontsource/rakkas/files/rakkas-latin-400-normal.woff2')}
 ${font('Archivo', '100 900;font-style:italic;font-stretch:62% 125%', '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2')}
-${font('Gabarito', '400 900', '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2')}
 ${font('Lalezar', '400', '@fontsource/lalezar/files/lalezar-latin-400-normal.woff2')}
 :root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
