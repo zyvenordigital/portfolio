@@ -5,6 +5,16 @@ export const INSTAGRAM = 'zyvenordigitalofficial';
 export const HERO = [['shaandar', 'mehndi'], ['zargul', 'ring']]; // the computer and phone in the opening
 export const SAMPLES = [
   {
+    id: 'dehleez', cat: 'Real estate', name: 'Dehleez', type: 'Real estate website and CRM', like: 'real estate website with a CRM', key: 'deh', font: "'Red Hat Display'", weight: 800, track: '-0.03em', room: 210, roomM: 215, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/dehleez/', bg: '#c4dbe3', ink: '#14262d', btn: '#b23c20', btnInk: '#ffffff',
+    line: 'Choose a property on a 3D model of the society. The enquiry lands in the CRM.',
+    viewsLabel: 'Move through it',
+    views: [['map', 'The map'], ['visit', 'Book a visit'], ['crm', 'CRM'], ['reports', 'Reports']],
+    can: ['Find houses, flats, plots and shops on the map', 'Work out monthly instalments', 'Staff follow every lead from new to won'],
+    test: 'Book a visit on any property, then press “Open the CRM” and find your enquiry there.',
+    open: 'Open the property site',
+  },
+  {
     id: 'shaandar', cat: 'Clothing', name: 'Shaandar', type: 'Groom and menswear', like: 'groom and menswear website', key: 'shd', font: "'Rakkas'", weight: 400, track: '0', room: 420, roomM: 230, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/shaandar/', bg: '#0f3a2a', ink: '#fff0c9', btn: '#fff0c9', btnInk: '#0f3a2a',
     line: 'Drag across one outfit and it changes from Mehndi to Barat to Walima.',

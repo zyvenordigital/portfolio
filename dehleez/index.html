@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dehleez, find your place from above</title>
+<meta name="description" content="Choose a house, flat, plot or shop on a 3D model of the society, and book a visit. A sample real estate website and CRM by Zyvenor Digital.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c4dbe3">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/dehleez/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/dehleez/">
+<meta property="og:title" content="Find your place from above"><meta property="og:description" content="A real estate website with a 3D society map, joined to a CRM for your leads.">
+<meta property="og:image" content="https://zyvenordigital.github.io/portfolio/dehleez/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+.app{position:relative;height:max(100svh,660px);background:var(--sky);display:grid;grid-template-columns:minmax(380px,430px) minmax(0,1fr)}
+.pan{background:#fff;z-index:3;display:flex;flex-direction:column;height:max(100svh,660px);padding:16px 26px 0}
+.nav{display:flex;align-items:center;gap:18px}.nav a{min-height:44px;display:flex;align-items:center;font-weight:650;text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav .brand{font:800 25px/1 Display,sans-serif;letter-spacing:-.03em;margin-right:auto;white-space:nowrap}
+.pan h1{font-size:clamp(34px,3vw,44px);margin:16px 0 14px}
+.fl{display:grid;gap:8px;padding-bottom:10px}.fl .lb{display:flex;justify-content:space-between;font-weight:650;margin-bottom:-8px}
+#list{overflow-y:auto;margin:0 -26px;padding:0 26px 18px;border-top:1px solid var(--line);flex:1}
+.it{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:13px 0;display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 14px;align-content:center}.it img{grid-row:span 3;width:118px;height:80px;object-fit:cover;border-radius:4px}.it b{font:800 20px/1.15 Display,sans-serif}.it:hover h3{text-decoration:underline;text-underline-offset:3px}.it span{font-size:16px}.none{padding:22px 0}
+#det{overflow-y:auto;margin:0 -26px;padding:6px 26px 22px;flex:1}
+#det .hd{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:14px;align-items:start;margin:4px 0 12px}#det .hd img{width:128px;height:86px;object-fit:cover;border-radius:4px}#det h2{font-size:30px}#det .pr{font:800 25px/1.1 Display,sans-serif;color:var(--brick);margin-top:6px}
+.back{border:0;background:none;padding:0;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:12px 0 14px}.fx div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.fx dd{font-weight:650;text-align:right}
+.fm{display:grid;gap:10px;background:var(--mist);margin:0 -26px -22px;padding:18px 26px 24px}.fm h3{font-size:21px}.fm .q{--b:#fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.map{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab}.map:active{cursor:grabbing}#c,#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#c{opacity:0;transition:opacity .4s}.ready #c{opacity:1}
+#tags button{position:absolute;left:0;top:0;border:0;border-radius:5px;background:var(--ink);color:#fff;font:700 15px/1 Display,sans-serif;padding:0 11px;min-height:34px;white-space:nowrap}#tags button::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;background:var(--ink);margin-left:-1px}#tags button::before{content:"";position:absolute;inset:-6px -4px}#tags .on,#tags button:hover{background:var(--brick);z-index:2}#tags .on::after,#tags button:hover::after{background:var(--brick)}
+.tip{position:absolute;right:16px;bottom:16px;font-weight:650;pointer-events:none;background:#fff;border-radius:5px;padding:6px 12px}
+html:not(.ready) #tags,html:not(.ready) .tip{display:none}
+@media(max-width:860px){.nav .o{display:none}.nav .brand{overflow:hidden;text-overflow:ellipsis}.app{display:flex;flex-direction:column;height:auto}.map{order:-1;height:46svh;min-height:330px;margin-top:52px}.pan{height:auto;padding:6px 18px 0}.nav{position:absolute;top:0;left:0;right:0;padding:4px 18px;background:#fff}.pan h1{margin:18px 0 12px;font-size:36px}#list,#det{margin:0 -18px;padding-left:18px;padding-right:18px;overflow:visible}.fm{margin:0 -18px -22px;padding:18px 18px 24px}.tip{display:none}#tags button{font-size:14px;padding:0 9px;min-height:32px}}
+</style>
+</head>
+<body>
+<section class="app" id="top">
+<div class="pan" id="pan"><header class="nav"><a class="brand" href="#top" data-brand>Dehleez</a><a class="o" href="#plan">Instalments</a><a href="#sell">Sell</a><a data-crm href="crm/">CRM</a></header>
+<div id="find" style="display:contents"><h1>Find your place from above</h1><div class="fl"><div class="seg" id="o-f" role="group" aria-label="Buy or rent"></div><div class="seg" id="o-k" role="group" aria-label="Type"></div><label class="lb" for="sz"><span>Smallest size</span><span id="szv"></span></label><input type="range" id="sz" min="1" max="20" value="1"></div><div id="list" aria-live="polite"></div></div>
+<div id="det" hidden></div></div>
+<div class="map" id="map"><img id="still" src="img/map.webp" alt="Model of the housing society seen from above"><canvas id="c" aria-hidden="true"></canvas><div id="tags"></div><p class="tip">Drag to look around</p></div>
+</section>
+<main>
+<style>
+#plan{background:var(--ink);color:#fff;padding:clamp(56px,7vw,110px) clamp(18px,5vw,80px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(32px,6vw,100px);align-items:center}main h2{font-size:clamp(34px,4.4vw,64px)}main section>div>p{margin-top:14px;max-width:42ch;font-size:18px}
+.cal{display:grid;gap:14px}.cal .lb{display:flex;justify-content:space-between;font-weight:650;margin-bottom:-10px}.mon .big{font-size:clamp(44px,5.6vw,84px);display:block}.bar{display:flex;height:64px;border-radius:5px;overflow:hidden}.bar i{background:var(--brick)}.bar i+i{background:var(--sky);flex:1}
+#area{background:var(--sky);padding:clamp(56px,7vw,110px) clamp(18px,5vw,80px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(32px,6vw,100px);align-items:center}.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.res .big{display:block;font-size:clamp(27px,3.4vw,50px)}
+#sell{padding:clamp(56px,7vw,110px) clamp(18px,5vw,80px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(32px,6vw,100px)}#sf{display:grid;gap:12px}
+#yours{background:var(--brick);color:#fff;padding:clamp(56px,7vw,100px) clamp(18px,5vw,80px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 60px;align-items:end;--b:#fff;--c:var(--ink)}.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#yours .btn.l{--b:#ffffff2b;--c:#fff}
+footer{background:var(--ink);color:#fff;padding:24px clamp(18px,5vw,80px) 34px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:16px}footer p{max-width:76ch}
+@media(max-width:860px){#plan,#area,#sell,#yours{grid-template-columns:minmax(0,1fr)}.go .btn{width:100%}}
+</style>
+<section id="plan"><div><h2>What would you pay each month?</h2><p>Set the price, the advance and the time. This is a simple division with no bank mark-up.</p></div><div class="cal"><label class="lb" for="pp"><span>Price</span><span id="ppv"></span></label><input type="range" id="pp" min="30" max="900" step="5" value="165"><label class="lb" for="pa"><span>Advance</span><span id="pav"></span></label><input type="range" id="pa" min="10" max="60" step="5" value="25"><label class="lb" for="py"><span>Time to pay</span><span id="pyv"></span></label><input type="range" id="py" min="1" max="6" value="3"><div class="bar" aria-hidden="true"><i id="pb"></i><i></i></div><p class="mon"><span class="big" id="pm"></span>each month, after an advance of <b id="pd"></b></p></div></section>
+<section id="area"><div><h2>One marla, two answers</h2><p>Many societies count 225 square feet to a marla. The older measure is 272. Always ask which one is on the papers.</p></div><div><div class="seg" id="o-m" role="group" aria-label="Square feet in a marla"></div><label class="t" for="ma" style="margin-top:16px;display:flex;justify-content:space-between"><span>Size</span><span id="mav"></span></label><input type="range" id="ma" min="1" max="40" value="10"><div class="res" id="ar"></div></div></section>
+<section id="sell"><div><h2>Have a property to sell or rent out?</h2><p>Send us the basics. One of our agents will call you to fix a time to see it.</p></div><form id="sf"><div class="two"><label class="t">Your name<input class="in" name="n" required maxlength="40" autocomplete="name"></label><label class="t">Phone<input class="in" name="p" type="tel" required maxlength="16" autocomplete="tel"></label></div><label class="t">Property and area<input class="in" name="w" required maxlength="80" placeholder="10 marla house, Block B"></label><button class="btn">Send details</button><div id="so" role="status"></div></form></section>
+<section id="yours"><div><h2>Website and CRM, working together</h2><p>This is a sample by Zyvenor Digital. Send an enquiry on this page, then open the CRM and it is already there.</p></div><div><label class="t">Your business name<input class="in" id="shop" maxlength="24" autocomplete="organization" spellcheck="false"></label><div class="go"><a class="btn" data-crm href="crm/">Open the CRM</a><a class="btn l" id="want" target="_blank" rel="noopener">I want both</a></div></div></section>
+</main>
+<footer><p>Dehleez is a concept agency. Its properties, prices and society are samples, and the photographs were made for this sample. Enquiries sent here stay in your own browser.</p><a href="https://zyvenordigital.github.io/portfolio/">See more of our work</a></footer>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>
+/* ---------- content: change properties, prices and numbers here ---------- */
+const SHOP='Dehleez',SHOP_WA='',ZYVENOR_WA='923141949269';
+// m = marla, at = place on the model [x, z, width, facing]. price in rupees.
+const HOMES=[
+ {id:'kanal',f:'Buy',k:'House',n:'One kanal corner house',b:'Block C, house 1',p:78000000,m:20,x:[['Bedrooms','5'],['Bathrooms','6'],['Built','2025'],['Parking','3 cars']],at:[-3.2,-2.3,2.6,-1]},
+ {id:'five',f:'Buy',k:'House',n:'New 5 marla double storey',b:'Block A, house 12',p:16500000,m:5,x:[['Bedrooms','3'],['Bathrooms','4'],['Built','2026'],['Parking','1 car']],at:[-9.6,-6.3,1.25,1]},
+ {id:'plot',f:'Buy',k:'Plot',n:'Level plot on a 40 foot road',b:'Block D, plot 9',p:11500000,m:10,x:[['Road','40 feet'],['Possession','Ready'],['Corner','No'],['Papers','Transfer']],at:[8.3,-2.3,1.8,-1]},
+ {id:'brick',f:'Rent',k:'House',n:'Brick house with a terrace',b:'Block B, house 4',p:180000,m:10,x:[['Bedrooms','4'],['Bathrooms','5'],['Advance','2 months'],['Parking','2 cars']],at:[2.6,-6.3,1.8,1]},
+ {id:'flat',f:'Rent',k:'Flat',n:'Two bedroom flat, sixth floor',b:'The Court, flat 604',p:95000,m:5,x:[['Bedrooms','2'],['Bathrooms','2'],['Lift','Yes'],['Parking','1 car']],at:[9.6,5.8,3.2,1]},
+ {id:'shop',f:'Rent',k:'Shop',n:'Ground floor corner shop',b:'Main road plaza, shop 1',p:220000,m:3,x:[['Front','18 feet'],['Washroom','Yes'],['Advance','3 months'],['Parking','Shared']],at:[-9.4,5.8,4.6,1]}];
+/* ---------- page ---------- */
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const RS=n=>{const t=v=>String(Math.round(v*100)/100);return n>=1e7?t(n/1e7)+' crore':n>=1e5?t(n/1e5)+' lakh':Math.round(n).toLocaleString('en-PK')},price=h=>'Rs '+RS(h.p)+(h.f==='Rent'?' a month':'');
+const S={f:0,k:0,m:0,sel:null,brand:''},F=['All','Buy','Rent'],K=['All','House','Flat','Plot','Shop'];let map={sync(){},go(){}};
+function seg(id,l,key,fn){l.forEach((o,i)=>{const a=el('label'),r=el('input');r.type='radio';r.name=id;r.checked=S[key]===i;r.onchange=()=>{S[key]=i;fn()};a.append(r,el('span','',o));$(id).append(a)})}
+const ok=h=>(!S.f||h.f===F[S.f])&&(!S.k||h.k===K[S.k])&&h.m>=+$('sz').value;
+function list(){$('szv').textContent=$('sz').value+' marla';const L=$('list');L.textContent='';const v=HOMES.filter(ok);v.forEach(h=>{const b=el('button','it'),i=el('img');b.type='button';i.src=`img/${h.id}.webp`;i.alt='';i.width=384;i.height=256;b.append(i,el('b','',price(h)),el('h3','',h.n),el('span','',`${h.m} marla, ${h.b.split(',')[0]}`));b.onclick=()=>open(h.id);b.onmouseenter=()=>hot(h.id);b.onmouseleave=()=>hot(null);L.append(b)});if(!v.length)L.append(el('p','none','Nothing matches. Try a smaller size or another type.'));tags();map.sync()}
+function tags(){const T=$('tags');T.textContent='';HOMES.filter(h=>S.sel?h.id===S.sel:ok(h)).forEach(h=>{const b=el('button',S.sel===h.id?'on':'',(h.f==='Rent'?RS(h.p)+' / month':RS(h.p)));b.type='button';b.dataset.id=h.id;b.setAttribute('aria-label',h.n+', '+price(h));b.onclick=()=>open(h.id);T.append(b)})}
+const hot=id=>document.querySelectorAll('#tags button').forEach(b=>b.classList.toggle('on',b.dataset.id===(id||S.sel)));
+const shopName=()=>S.brand||SHOP,crm=()=>'crm/'+(S.brand?'?for='+encodeURIComponent(S.brand):'');
+/* Enquiries go to the CRM. In this sample they are kept in the visitor's browser only. */
+function lead(o){const now=new Date,l={id:'w'+now.getTime(),stage:0,agent:-1,source:'Website',next:iso(now),created:now.toISOString(),notes:[],...o};try{const a=JSON.parse(localStorage.getItem('dehleez-leads')||'[]');a.unshift(l);localStorage.setItem('dehleez-leads',JSON.stringify(a));return true}catch{return false}}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function done(box,saved,msg){box.textContent='';box.append(el('p','',saved?'Enquiry sent. It is now in the CRM.':'This browser blocked saving, so use WhatsApp.'));const g=el('div','two'),a=el('a','btn','Open the CRM'),w=el('a','btn q','WhatsApp');g.style.marginTop='10px';a.href=crm();w.target='_blank';w.rel='noopener';w.href=`https://wa.me/${SHOP_WA}?text=`+encodeURIComponent(msg);if(saved)g.append(a);g.append(w);box.append(g)}
+function open(id){const h=HOMES.find(q=>q.id===id);S.sel=id;$('find').hidden=true;const D=$('det');D.hidden=false;D.textContent='';D.scrollTop=0;const bk=el('button','back','All properties');bk.type='button';bk.onclick=shut;const hd=el('div','hd'),l=el('div'),im=el('img'),t=el('h2','',h.n);t.tabIndex=-1;t.style.outline=0;im.src=`img/${h.id}.webp`;im.alt=h.n;l.append(t,el('p','pr',price(h)));hd.append(l,im);
+ const dl=el('dl','fx');[['Size',h.m+' marla'],['Place',h.b.split(', ')[1].replace(/^./,c=>c.toUpperCase())],...h.x].forEach(([a,b])=>{const r=el('div');r.append(el('dt','',a),el('dd','',b));dl.append(r)});
+ const f=el('form','fm');f.append(el('h3','','Book a visit'));const fld=(n,x,y)=>{const a=el('label','t',n),i=el('input','in');Object.assign(i,y);i.name=x;a.append(i);return a},two=el('div','two'),tm=new Date;tm.setDate(tm.getDate()+1);two.append(fld('Your name','n',{required:true,maxLength:40,autocomplete:'name'}),fld('Phone','p',{type:'tel',required:true,maxLength:16,autocomplete:'tel'}));const go=el('button','btn','Send enquiry'),o=el('div');o.setAttribute('role','status');f.append(two,fld('Day','d',{type:'date',min:iso(new Date),value:iso(tm)}),go,o);
+ f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f)),day=v.d?new Date(v.d+'T00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'any day';const s=lead({name:v.n.trim(),phone:v.p.trim(),want:h.n,budget:h.p,rent:h.f==='Rent',next:v.d||iso(new Date),notes:[{t:new Date().toISOString(),x:`Wants to visit ${h.b} on ${day}.`}]});done(o,s,`Assalam o alaikum ${shopName()}, I would like to visit: ${h.n}, ${h.b} (${price(h)}) on ${day}. Name: ${v.n.trim()}`);go.hidden=true};
+ D.append(bk,hd,el('p','',h.b),dl,f);tags();map.go(h);t.focus({preventScroll:true});if(innerWidth<=860)scrollTo({top:0})}
+function shut(){const id=S.sel;S.sel=null;$('det').hidden=true;$('find').hidden=false;list();map.go(null);[...document.querySelectorAll('.it')][HOMES.filter(ok).findIndex(h=>h.id===id)]?.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sel)shut()});
+$('sz').oninput=list;$('sf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));const s=lead({name:v.n.trim(),phone:v.p.trim(),want:'Selling: '+v.w.trim(),budget:0});done($('so'),s,`Assalam o alaikum ${shopName()}, I have a property: ${v.w.trim()}. Name: ${v.n.trim()}`)};
+function plan(){const p=$('pp').value*1e5,a=$('pa').value/100,y=+$('py').value;$('ppv').textContent='Rs '+RS(p);$('pav').textContent=$('pa').value+'%';$('pyv').textContent=y+(y>1?' years':' year');$('pb').style.width=a*100+'%';$('pm').textContent='Rs '+RS(Math.round(p*(1-a)/y/12/500)*500);$('pd').textContent='Rs '+RS(p*a)}['pp','pa','py'].forEach(i=>$(i).oninput=plan);
+function area(){const n=+$('ma').value,q=[225,272.25][S.m]*n;$('mav').textContent=n+' marla';const A=$('ar');A.textContent='';[[Math.round(q).toLocaleString('en-PK'),'square feet'],[Math.round(q/9).toLocaleString('en-PK'),'square yards'],[String(n/20),'kanal']].forEach(([a,b])=>{const d=el('div');d.append(el('span','big',a),el('span','',b));A.append(d)})}$('ma').oninput=area;
+function name(v){S.brand=v.replace(/\s+/g,' ').trim().slice(0,24);document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=shopName());document.title=shopName()+', find your place from above';document.querySelectorAll('[data-crm]').forEach(a=>a.href=crm());$('want').href=`https://wa.me/${ZYVENOR_WA}?text=`+encodeURIComponent(`Assalam o Alaikum! I saw your real estate website and CRM sample. I would like both for ${S.brand||'my business'}.`)}
+$('shop').oninput=e=>name(e.target.value);{const q=new URLSearchParams(location.search).get('for')||'';$('shop').value=q.slice(0,24);name(q)}
+seg('o-f',F,'f',list);seg('o-k',K,'k',list);seg('o-m',['225 square feet','272 square feet'],'m',area);list();plan();area();
+</script>
+<script type="module" src="society.js"></script>
+</body>
+</html>

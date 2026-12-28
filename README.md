@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
+`show` can be `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
 
 ## Thandak, the 3D juice bar
 
@@ -25,6 +25,7 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 
 | Folder | Business | Main idea |
 |---|---|---|
+| `dehleez/` | Real estate, with a CRM in `dehleez/crm/` | Choose a property on a 3D society map, and the enquiry lands in the CRM |
 | `shaandar/` | Groom and menswear | Drag across one outfit to change the wedding event |
 | `zargul/` | Jewellery | Tap a piece in the photo and turn it in 3D |
 | `raftaar/` | Shoes | A 3D shoe goes from dawn to a wet night road as you scroll |
@@ -32,7 +33,7 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 
 Each one takes a shop's name in its link: `?for=Shop%20Name`. Prices, products and WhatsApp numbers are in the block marked `content` in each `index.html`.
 
-The photographs in Shaandar, Zargul and Raftaar were made with an AI image tool. The 3D shoe in Raftaar is "Materials Variants Shoe" by Shopify, CC BY 4.0, changed.
+The photographs in Shaandar, Zargul, Raftaar and Dehleez were made with an AI image tool. The 3D shoe in Raftaar is "Materials Variants Shoe" by Shopify, CC BY 4.0, changed.
 
 ## Add a sample
 
@@ -41,4 +42,4 @@ The photographs in Shaandar, Zargul and Raftaar were made with an AI image tool.
 3. Run `node build.mjs`, then copy everything in `source/dist/` to the top of the repository.
 
 The sample businesses are concepts. Their products and prices are invented.
-Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans and Archivo, SIL Open Font License.
+Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans, Archivo, Red Hat Display and Red Hat Text, SIL Open Font License.
