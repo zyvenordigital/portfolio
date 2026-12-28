@@ -2,8 +2,18 @@
 // WHATSAPP: digits only with country code, e.g. '923001234567'. Leave empty to show "Copy my message" instead.
 export const WHATSAPP = '923141949269';
 export const INSTAGRAM = 'zyvenordigitalofficial';
-export const HERO = [['shaandar', 'mehndi'], ['zargul', 'ring']]; // the computer and phone in the opening
+export const HERO = [['roshandan', 'dusk'], ['zargul', 'ring']]; // the computer and phone in the opening
 export const SAMPLES = [
+  {
+    id: 'roshandan', cat: 'Real estate', name: 'Roshandan', type: 'Real estate website and CRM', like: 'real estate website', key: 'ros', font: "'Mona Sans Variable'", weight: 680, track: '-0.02em', style: 'font-stretch:118%', room: 210, roomM: 215, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/roshandan/', bg: '#0b3a40', ink: '#ffffff', btn: '#ffb74d', btnInk: '#231503',
+    line: 'Drag the sun across the sky and the house goes from sunrise to night.',
+    viewsLabel: 'Choose a time',
+    views: [['dusk', 'Sunset'], ['morning', 'Morning'], ['night', 'Night'], ['homes', 'Properties'], ['crm', 'CRM']],
+    can: ['Find homes, flats, plots and shops, and save the ones they like', 'Work out monthly instalments and check the papers', 'Sellers see their own advert as they type'],
+    test: 'Drag the sun to the left until the lights come on. Then book a visit and find it in the CRM.',
+    open: 'Open the property site',
+  },
   {
     id: 'dehleez', cat: 'Real estate', name: 'Dehleez', type: 'Real estate website and CRM', like: 'real estate website with a CRM', key: 'deh', font: "'Red Hat Display'", weight: 800, track: '-0.03em', room: 210, roomM: 215, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/dehleez/', bg: '#c4dbe3', ink: '#14262d', btn: '#b23c20', btnInk: '#ffffff',

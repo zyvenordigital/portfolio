@@ -1,0 +1,16 @@
+@font-face{font-family:Display;font-weight:200 900;font-stretch:75% 125%;src:url(../fonts/mona.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Text;font-weight:200 900;font-stretch:75% 125%;src:url(../fonts/mona.woff2) format("woff2");font-display:swap}
+:root{--ink:#10252a;--brick:#0b3a40;--sky:#c4dbe3;--mist:#e9f1f1;--grass:#7d9a6a;--line:#10252a26;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Text,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,fieldset,legend{margin:0;padding:0;border:0}ul{list-style:none}
+h1,h2,.big{font-family:Display,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}h3{font:700 19px/1.25 Display,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}img{display:block}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:0;border-radius:6px;background:var(--b,var(--brick));color:var(--c,#fff);font-weight:650;text-decoration:none;text-align:center}.btn:hover{filter:brightness(1.12)}.btn.q{--b:var(--mist);--c:var(--ink)}
+.in{width:100%;min-height:48px;border:1.5px solid #10252a59;border-radius:6px;background:#fff;color:var(--ink);padding:0 12px;font-size:16px}textarea.in{padding:10px 12px;min-height:84px}
+label.t{display:grid;gap:5px;font-weight:650}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.seg span{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:6px;font-weight:600;background:var(--mist)}.seg input:checked+span{background:var(--ink);color:#fff}.seg input:focus-visible+span{outline:3px solid var(--brick);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--brick)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

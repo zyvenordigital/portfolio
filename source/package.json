@@ -20,5 +20,8 @@
     "@fontsource/rakkas": "^6.0.0",
     "@fontsource/rozha-one": "^6.0.0",
     "@fontsource/tenor-sans": "^6.0.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.1"
   }
 }
