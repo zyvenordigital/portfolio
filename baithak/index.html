@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baithak, furniture for the room where guests sit</title>
+<meta name="description" content="Choose a wall colour and a sofa fabric and see them in a real sitting room. Check that a piece fits your wall, then order with cash on delivery.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/baithak/">
+<meta property="og:type" content="website"><meta property="og:title" content="Choose the wall. Choose the sofa."><meta property="og:description" content="A furniture shop with its own owner's desk. Try both sides."><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/baithak/"><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/baithak/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff"><link rel="preload" href="fonts/host.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#main">Skip to the page</a>
+<header id="nav"><a class="brand" href="#/" data-brand>Baithak</a><div class="side" role="group" aria-label="Which side of the shop"><a href="#/" id="s-shop">Shop</a><a href="#/desk" id="s-desk">Owner’s desk</a></div><button type="button" id="bagb">Bag</button></header>
+<main id="main" tabindex="-1">
+<div id="home">
+ <section id="room" aria-labelledby="h1"><div class="view" tabindex="0" role="group" aria-label="The sitting room. Scroll sideways on a phone"><div class="in"><img id="rimg" src="img/room-11.webp" srcset="img/room-11-s.webp 1000w, img/room-11.webp 1800w" sizes="(max-width:820px) 170vw, 100vw" alt="Sitting room with a carved sofa, an armchair and a rug" width="1800" height="1040" fetchpriority="high"><div id="spots"></div></div></div>
+  <div class="bar"><h1 id="h1">Choose the wall. Choose the sofa.</h1><fieldset><legend>Wall: <span id="wn"></span></legend><div class="dots" id="walls"></div></fieldset><fieldset><legend>Fabric: <span id="fn"></span></legend><div class="dots" id="fabs"></div></fieldset><div class="go"><a class="btn" id="gosofa" href="#/piece/sofa">Shop this sofa</a><p>Tap a dot to see a price.</p></div></div></section>
+ <section id="pieces" class="wrap"><div class="hd"><h2>Sixteen pieces, one shop</h2><div id="cats" role="group" aria-label="Kind of furniture"></div></div><ul id="grid"></ul></section>
+ <section id="fit"><div class="wrap"><div class="fh"><h2>Will it fit?</h2><p>Set the width of your wall. The piece and the door are drawn to the same scale.</p></div><div class="fg"><div id="wall" aria-hidden="true"><div id="wl"><div class="door"></div><img id="wp" alt=""><i id="wd"></i></div></div><div class="fc"><label for="fp">Piece</label><select id="fp"></select><label for="fw">My wall is <b id="fwv"></b> wide</label><input type="range" id="fw" min="6" max="20" step="0.5" value="12"><p id="fo" role="status"></p><a class="btn" id="fgo" href="#/">See this piece</a></div></div></div></section>
+ <section id="know" class="wrap"><h2>Before you order</h2><dl><div><dt>Payment</dt><dd>Cash when it reaches your home, or a bank transfer. Nothing is paid on this website.</dd></div><div><dt>Delivery</dt><dd id="dtext"></dd></div><div><dt>If it is wrong</dt><dd>Check it while the driver waits. If it is damaged or the wrong colour, send it back with him and pay nothing.</dd></div></dl></section>
+</div>
+<div id="page" hidden></div>
+</main>
+<footer><div class="wrap"><p class="fb" data-brand>Baithak</p><p id="note"></p></div></footer>
+<dialog id="bag" aria-labelledby="bt"><div class="bd"><div class="bh"><h2 id="bt">Your bag</h2><button type="button" class="tx" id="shut">Close</button></div><ul id="lines"></ul><div id="bsum"></div></div></dialog>
+<div id="toast" role="status"></div>
+<script src="content.js"></script><script src="app.js"></script>
+<noscript><p class="wrap">This shop needs JavaScript to show its pieces.</p></noscript>
+</body></html>

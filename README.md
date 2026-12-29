@@ -33,6 +33,7 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 | `shaandar/` | Groom and menswear | Drag across one outfit to change the wedding event |
 | `zargul/` | Jewellery | Tap a piece in the photo and turn it in 3D |
 | `qadam/` | Real estate | Walk through a house from the street to the roof, look around, measure |
+| `baithak/` | E-commerce, furniture | Change the wall and sofa in the photo, check a piece fits, order, then run the shop from the owner's desk |
 | `jora/` | Shoes | Five 3D pairs of Pakistani shoes walk past; open one, turn it, put a name inside, order |
 | `raftaar/` | Shoes | A 3D shoe goes from dawn to a wet night road as you scroll |
 | `thandak/` | Juice bar | Tip the 3D glass to pour the next drink |
@@ -57,3 +58,5 @@ The shoes in Jora are original 3D models made for this sample; the leather textu
 The house in Qadam is an original 3D model made for this sample in Blender. Its furniture, plants, textures and sky are from Poly Haven (CC0). Its font is Familjen Grotesk (SIL Open Font License).
 
 The food photos in Subah were made with AI for this sample. Its font is Baloo Bhaijaan 2 (SIL Open Font License).
+
+The room and product pictures in Baithak were made in Blender for this sample. Its furniture, textures and sky are from Poly Haven (CC0). Its font is Host Grotesk (SIL Open Font License).

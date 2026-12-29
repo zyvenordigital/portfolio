@@ -15,6 +15,16 @@ export const SAMPLES = [
     open: 'Open the property site',
   },
   {
+    id: 'baithak', shop: true, cat: 'Furniture', name: 'Baithak', type: 'Furniture shop and owner’s desk', like: 'furniture shop', key: 'bai', font: "'Host Grotesk'", weight: 700, track: '-0.05em', room: 420, roomM: 130, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/baithak/', bg: '#e0ab95', ink: '#2a1510', btn: '#2a1510', btnInk: '#ffffff',
+    line: 'Choose the wall and the sofa, and the room changes. Then see the same shop as its owner.',
+    viewsLabel: 'Look at',
+    views: [['room', 'The room', '#e0ab95', '#2a1510', '#2a1510', '#ffffff'], ['neem', 'Neem wall', '#3f5a3d', '#ffffff', '#ffffff', '#1d211c'], ['piece', 'One piece', '#a9b9bd', '#1d211c', '#1d211c', '#ffffff'], ['order', 'Ordering', '#f1f3ee', '#1d211c', '#1d211c', '#ffffff'], ['desk', 'Owner’s desk', '#22613f', '#ffffff', '#ffffff', '#1d211c']],
+    can: ['See the sofa in three fabrics against three walls', 'Check that a piece fits their own wall, in feet', 'Order with cash on delivery, without an account'],
+    test: 'Order something, then open “Owner’s desk”. Your order is on top. Change a price there and look at the shop again.',
+    open: 'Open the furniture shop',
+  },
+  {
     id: 'qadam', cat: 'Real estate', name: 'Qadam', type: 'House walk-through', like: 'house walk-through website', key: 'qad', font: "'Familjen Grotesk'", weight: 700, track: '-0.04em', room: 260, roomM: 160, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/qadam/', bg: '#8f2b1c', ink: '#ffffff', btn: '#ffd48a', btnInk: '#1b2433',
     line: 'Scroll and you walk through the house, from the street to the roof.',
@@ -75,7 +85,7 @@ export const SAMPLES = [
     open: 'Open the jewellery shop',
   },
   {
-    id: 'jora', cat: 'Shoes', name: 'Jora', type: 'Handmade shoe store', like: '3D shoe store', key: 'jor', font: "'Gabarito'", weight: 900, track: '-0.04em', room: 420, roomM: 180, takesName: true,
+    id: 'jora', shop: true, cat: 'Shoes', name: 'Jora', type: 'Handmade shoe store', like: '3D shoe store', key: 'jor', font: "'Gabarito'", weight: 900, track: '-0.04em', room: 420, roomM: 180, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/jora/', bg: '#e3a92f', ink: '#241505', btn: '#241505', btnInk: '#ffffff',
     line: 'Swipe and the next pair walks in. Open one, turn it, and put your name inside.',
     viewsLabel: 'Choose a pair',
@@ -95,7 +105,7 @@ export const SAMPLES = [
     open: 'Open the shoe shop',
   },
   {
-    id: 'shabnam', cat: 'Beauty', name: 'Shabnam', type: 'Skincare store', like: 'skincare store', key: 'sha', font: "'Tenor Sans'", weight: 400, track: '0', room: 860, roomM: 230,
+    id: 'shabnam', shop: true, cat: 'Beauty', name: 'Shabnam', type: 'Skincare store', like: 'skincare store', key: 'sha', font: "'Tenor Sans'", weight: 400, track: '0', room: 860, roomM: 230,
     url: 'https://zyvenordigital.github.io/shabnam-skincare/', bg: '#E2B08C', ink: '#26261E', btn: '#26261E', btnInk: '#FFFFFF',
     line: 'The serum opens as you scroll, then the store builds your routine.',
     viewsLabel: 'Move through the page',
@@ -105,7 +115,7 @@ export const SAMPLES = [
     open: 'Open the skincare store',
   },
   {
-    id: 'subah', cat: 'Food and drink', name: 'Subah Bakery', type: 'Bakery with home delivery', like: 'bakery home delivery website', key: 'sub', font: "'Baloo Bhaijaan 2 Variable'", weight: 800, track: '-0.01em', room: 420, roomM: 250, takesName: true,
+    id: 'subah', shop: true, cat: 'Food and drink', name: 'Subah Bakery', type: 'Bakery with home delivery', like: 'bakery home delivery website', key: 'sub', font: "'Baloo Bhaijaan 2 Variable'", weight: 800, track: '-0.01em', room: 420, roomM: 250, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/subah/', bg: '#ffd447', ink: '#17261e', btn: '#0b5a3c', btnInk: '#ffffff',
     line: 'A very fast shop for milk, eggs, bread, chai and parathay, with orders on WhatsApp.',
     viewsLabel: 'Move through it',
@@ -135,7 +145,7 @@ export const SAMPLES = [
     open: 'Open the bakery',
   },
   {
-    id: 'naqshmira', cat: 'Clothing', name: 'Naqshmira', type: 'Clothing store', like: 'clothing store', key: 'naq', font: "'Public Sans'", weight: 680, track: '-0.03em', room: 560, roomM: 190,
+    id: 'naqshmira', shop: true, cat: 'Clothing', name: 'Naqshmira', type: 'Clothing store', like: 'clothing store', key: 'naq', font: "'Public Sans'", weight: 680, track: '-0.03em', room: 560, roomM: 190,
     url: 'https://zyvenordigital.github.io/naqshmira-store/', bg: '#9B0E68', ink: '#F6F5DC', btn: '#D3DE93', btnInk: '#3A0527',
     line: 'An online store where the page takes the colour of the suit you choose.',
     viewsLabel: 'Choose a suit',

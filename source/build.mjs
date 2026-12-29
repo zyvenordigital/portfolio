@@ -10,19 +10,21 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 const screen = (s, view, d, first) => { const m = meta[`${s.key}-${view}-${d}`], W = m.w;
   return `<div class="screen ${d}" data-screen="${d}" style="aspect-ratio:${W}/${m.vh}"><img src="${shot(`${s.key}-${view}-${d}`)}" width="${W}" height="${m.vh}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} alt="${esc(s.name)} ${d === 'd' ? 'on a computer' : 'on a phone'}"><b class="mark" data-name="${esc(s.name)}" data-max="${d === 'd' ? s.room : s.roomM}" style="left:${m.x / W * 100}%;top:${(m.y + m.h / 2) / m.vh * 100}%;--fs:${m.size / W * 100};color:${m.color};font-family:${s.font},sans-serif;font-weight:${s.weight};letter-spacing:${s.track};${s.style || ''}">${esc(s.name)}</b></div>`; };
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
-const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" data-cat="${s.cat}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
+// A sample can sit in more than one category: its own trade, and E-commerce when it has a bag and takes orders.
+const catsOf = (s) => [s.cat, ...(s.shop ? ['E-commerce'] : [])];
+const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" data-cat="${catsOf(s).join('|')}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
 <div class="show">${screen(s, s.views[0][0], 'd')}${screen(s, s.views[0][0], 'm')}</div>
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
 <div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}"${s.takesName ? ' data-named' : ''} target="_blank" rel="noopener">${s.open}</a></div>
 <div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
-const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id)), cats = [...new Set(SAMPLES.map((s) => s.cat))];
+const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id)), cats = ['E-commerce', ...new Set(SAMPLES.map((s) => s.cat))];
 const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, views: Object.fromEntries(s.views.map(([v, , ...c]) => [v, { c, d: { src: shot(`${s.key}-${v}-d`), color: meta[`${s.key}-${v}-d`].color }, m: { src: shot(`${s.key}-${v}-m`), color: meta[`${s.key}-${v}-m`].color } }])) })) };
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a real estate site with a CRM, groom and menswear, 3D jewellery, 3D running shoes, a skincare store, a 3D juice bar, a 3D bakery and a clothing store, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a real estate site with a CRM, groom and menswear, 3D jewellery, 3D running shoes, a skincare store, a 3D juice bar, a 3D bakery, a clothing store and e-commerce shops, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">
@@ -37,6 +39,7 @@ const html = `<!DOCTYPE html>
 <meta name="theme-color" content="#101C4C">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><rect width='150' height='150' rx='26' fill='#F3F3EB'/><g transform='translate(75 75) scale(1.3) translate(-75 -74.8)'><path d='${LOGO}' fill='#244ADD' stroke='#244ADD' stroke-width='2' stroke-linejoin='round'/></g></svg>`)}">
 <style>
+${font('Host Grotesk', '300 800', '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')}
 ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
 ${font('Rozha One', '400', '@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2')}
@@ -122,12 +125,14 @@ name.addEventListener('input',()=>{draw();try{const u=new URL(location.href);cle
 name.addEventListener('keydown',e=>{if(e.key==='Enter'){name.blur();$('.band').scrollIntoView()}});
 $$('.band').forEach(b=>{const s=D.samples.find(x=>x.id===b.dataset.sample);b.addEventListener('click',e=>{const k=e.target.closest('[data-view]');if(!k)return;const v=s.views[k.dataset.view];$$('[data-view]',b).forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.screen',b).forEach(x=>{const o=v[x.dataset.screen];$('img',x).src=o.src;$('.mark',x).style.color=o.color});['--bg','--fg','--btn','--btn-ink'].forEach((p,i)=>v.c[i]&&b.style.setProperty(p,v.c[i]))})});
 const flips=()=>$$('.band:not([hidden])').forEach((b,i)=>b.classList.toggle('flip',i%2===1));
-$('#cats').addEventListener('click',e=>{const k=e.target.closest('[data-c]');if(!k)return;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.band').forEach(b=>{b.hidden=!!k.dataset.c&&b.dataset.cat!==k.dataset.c});flips();$$('.mark').forEach(fit);if($('#cats').getBoundingClientRect().top<=0)scrollTo({top:$('main').offsetTop})});
+$('#cats').addEventListener('click',e=>{const k=e.target.closest('[data-c]');if(!k)return;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===k));$$('.band').forEach(b=>{b.hidden=!!k.dataset.c&&!b.dataset.cat.split('|').includes(k.dataset.c)});flips();$$('.mark').forEach(fit);if($('#cats').getBoundingClientRect().top<=0)scrollTo({top:$('main').offsetTop})});
 $$('[name=liked]').forEach(r=>r.addEventListener('change',message));
 if(!D.wa)$('#send').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#done').textContent='Copied. Now paste it in your WhatsApp chat with us.'}catch{getSelection().selectAllChildren($('#msg'));$('#done').textContent='The message is selected. Copy it, then paste it in WhatsApp.'}});
 // Personal links: add ?for=Sana%20Bakery&show=parat to open with a name filled in and that sample first.
 const q=new URLSearchParams(location.search);if(q.get('for'))name.value=clean(q.get('for'));
 const first=q.get('show')&&document.getElementById(q.get('show'));if(first?.matches('.band')){$('#cats').after(first);flips();const r=$('[name=liked][value="'+first.id+'"]');if(r)r.checked=true}
+// ?cat=e-commerce opens one kind of business.
+const ct=(q.get('cat')||'').toLowerCase();if(ct)$$('[data-c]').find(b=>b.dataset.c.toLowerCase()===ct)?.click();
 draw();document.fonts?.ready.then(draw);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;$$('.mark').forEach(fit)}});
 }
 </script>
