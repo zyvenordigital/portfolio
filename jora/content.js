@@ -3,12 +3,12 @@ const SHOP={
   name:'Jora', urdu:'جوڑا',            // ?for=Shop%20Name replaces the name
   whatsapp:'923141949269',              // country code first, no plus sign
   delivery:250, freeOver:8000, days:'3 to 5 days', stampDays:2, exchange:7,
-  note:'Design sample by Zyvenor Digital. Jora is a concept shop; its shoes, prices and terms are examples. The 3D shoes were made for this website.'
+  note:'Design sample by Zyvenor Digital. Jora is a concept shop; its shoes, prices and terms are examples. The 3D shoes and the studio pictures were made on a computer for this website; a real shop uses photos of its own pairs.'
 };
 /* bg = page colour, ink = text on it. colours: name, dot, and the colour of each part. sizes: EU */
 const PAIRS=[
-  {id:'peshawari',name:'Peshawari',urdu:'پشاوری',price:5900,line:'Two broad straps, a buckle at the heel and a sole you can walk all day on.',facts:[['Upper','Buffalo leather'],['Sole','Rubber, stitched on'],['Wear with','Shalwar kameez, jeans']],sizes:[39,40,41,42,43,44,45],bg:'#e3a92f',ink:'#241505',
-    colours:[{name:'Walnut',dot:'#6a3518',leather:'#6d3515',leather2:'#3c1c0d'},{name:'Black',dot:'#1f1c1b',leather:'#1d1a19',leather2:'#120f0e',stitch:'#8d8478'},{name:'Natural',dot:'#c07f45',leather:'#b8733a',leather2:'#7b4420'}]},
+  {id:'peshawari',name:'Peshawari',urdu:'پشاوری',price:5900,line:'Two leathers crossed over the foot, a buckle at the heel and a thick stitched sole.',facts:[['Upper','Polished cow leather'],['Sole','Three layers, stitched, low heel'],['Wear with','Shalwar kameez, jeans']],sizes:[39,40,41,42,43,44,45],bg:'#e3a92f',ink:'#241505',
+    colours:[{name:'Black',dot:'#1a1716',leather:'#191615',leather2:'#110e0d',stitch:'#a08f74',stitch2:'#3a3430',sole:'#15120f',heelblock:'#15120f'},{name:'Dark brown',dot:'#4d2312',leather:'#4f2413',leather2:'#2b130b',stitch:'#c9a878',stitch2:'#8a5a38',sole:'#15120f',heelblock:'#15120f'},{name:'Tan',dot:'#a9642f',leather:'#a5622c',leather2:'#643819',stitch:'#d9b98a',stitch2:'#d0a068',sole:'#15120f',heelblock:'#15120f'}]},
   {id:'khussa',name:'Khussa',urdu:'کھسہ',price:7400,line:'A curled toe and gold thread, for the groom and his brothers.',facts:[['Upper','Leather, thread work'],['Sole','Leather, hand stitched'],['Wear with','Sherwani, prince coat']],sizes:[39,40,41,42,43,44,45],bg:'#f0bfae',ink:'#3a0d10',
     colours:[{name:'Maroon',dot:'#6f1a1b',base:'#6b1518',leather2:'#35130f'},{name:'Black',dot:'#1c1a1d',base:'#1b181b',leather2:'#1a1210'},{name:'Ivory',dot:'#ead9b8',base:'#e6d3ae',leather2:'#6d4524'}]},
   {id:'mirwah',name:'Mehr',urdu:'مہر',price:6200,line:'A ladies’ khussa with thread flowers, flat enough to dance in until the last song.',facts:[['Upper','Fabric on leather, thread work'],['Sole','Leather, padded inside'],['Wear with','Mehndi, Eid, a plain kurta']],sizes:[36,37,38,39,40,41],bg:'#d2356a',ink:'#fff',
