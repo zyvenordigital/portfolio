@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khoonti, six clothes that go with everything</title>
+<meta name="description" content="A small menswear shop on one rail. Push the clothes along, take one down, turn it, choose your size and order on WhatsApp with cash on delivery.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/khoonti/">
+<meta property="og:type" content="website"><meta property="og:title" content="Push the rail. Take one down."><meta property="og:description" content="Six clothes that go with everything, cash on delivery."><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/khoonti/"><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/khoonti/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bccacf"><link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#all">Skip to all clothes</a>
+<header id="nav"><a class="brand" href="#top" data-brand>Khoonti</a><nav aria-label="Main"><a href="#all">All clothes</a><a href="#measure">Find my size</a><a href="#know">Delivery</a></nav><button type="button" id="bagb">Bag</button></header>
+<main id="top">
+<h1 class="vh"><span data-brand>Khoonti</span>: six clothes that go with everything</h1>
+<section id="stage" aria-label="The rail"><img id="still" src="img/bomber-0.webp" alt="Rust bomber jacket on a hanger" width="1050" height="1300" fetchpriority="high"><canvas id="cv" aria-hidden="true"></canvas>
+ <div id="front"><div class="info" aria-live="polite"><h2 id="pn">Bomber jacket</h2><p class="pc" id="pc"></p><p id="pl"></p><button type="button" class="btn" id="openb">Take it down</button></div><div class="move"><p>Push the rail to see the next.</p><button type="button" class="arr" id="prev" aria-label="Previous piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="arr" id="next" aria-label="Next piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+ <p class="turn" aria-hidden="true">Drag to turn it</p><div id="panel" inert></div></section>
+<section id="all" class="wrap"><h2>Everything on the rail</h2><ul id="grid"></ul></section>
+<section id="measure"><div class="wrap mg"><div class="mi"><div class="shape"><img id="mi" src="img/shirt-0.webp" alt="" width="858" height="1300"><i class="span" data-v="21 in"></i></div></div><div class="mc"><h2>Your best shirt knows your size</h2><p>Lay a shirt that fits you flat on the bed. Measure from armpit to armpit.</p><label for="mp">I want the</label><select id="mp"></select><label for="mc">My shirt is <b id="mcv"></b> across</label><input type="range" id="mc" min="17" max="27" step="0.5" value="21"><p class="res" role="status">Take <b id="ms"></b></p><p id="mt"></p><div class="acts"><button type="button" class="btn" id="use">Use this size</button><a id="ask" class="tx" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></div></section>
+<section class="wrap worn"><h2>Worn, not posed</h2><ul id="worn"></ul></section>
+<section id="know" class="wrap"><h2>After you order</h2><dl><div><dt>Delivery</dt><dd id="dl"></dd></div><div><dt>Payment</dt><dd>Cash when the parcel reaches you. Nothing to pay on this website.</dd></div><div><dt>Wrong size</dt><dd id="ex"></dd></div></dl></section>
+</main>
+<footer><div class="wrap"><p class="fb" data-brand>Khoonti</p><p id="note"></p></div></footer>
+<dialog id="bag" aria-labelledby="bt"><div class="bd"><div class="bh"><h2 id="bt">Your bag</h2><button type="button" class="tx" id="shut">Close</button></div><ul id="lines"></ul><div id="sum"></div><form id="order" novalidate><div><label for="f-name">Name</label><input type="text" id="f-name" autocomplete="name" maxlength="60" aria-describedby="e-name"><p class="err" id="e-name"></p></div><div><label for="f-phone">Mobile number</label><input id="f-phone" type="tel" autocomplete="tel" maxlength="18" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div><div><label for="f-addr">Full address with city</label><input type="text" id="f-addr" autocomplete="street-address" maxlength="160" aria-describedby="e-addr"><p class="err" id="e-addr"></p></div><button class="btn" type="submit">Order on WhatsApp</button></form></div></dialog>
+<script src="content.js"></script><script src="app.js"></script>
+<noscript><style>#cv,#front{display:none}</style></noscript>
+</body></html>

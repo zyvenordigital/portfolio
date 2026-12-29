@@ -15,6 +15,16 @@ export const SAMPLES = [
     open: 'Open the property site',
   },
   {
+    id: 'khoonti', shop: true, cat: 'Clothing', name: 'Khoonti', type: 'Menswear shop on one rail', like: 'menswear shop', key: 'kho', font: "'Bricolage Grotesque'", weight: 800, track: '-0.03em', style: 'font-stretch:75%', room: 420, roomM: 150, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/khoonti/', bg: '#bccacf', ink: '#16212a', btn: '#16212a', btnInk: '#ffffff',
+    line: 'Push the rail and real clothes swing past. Take one down and turn it.',
+    viewsLabel: 'Take one down',
+    views: [['bomber', 'Bomber'], ['shirt', 'Shirt'], ['denim', 'Denim jacket'], ['size', 'Find my size']],
+    can: ['Turn a jacket and see its side', 'Change the colour of a real photo', 'Find their size with a shirt they already own'],
+    test: 'Push the rail with your finger, tap the jacket, and choose Olive. Then measure your own shirt and press “Use this size”.',
+    open: 'Open the menswear shop',
+  },
+  {
     id: 'baithak', shop: true, cat: 'Furniture', name: 'Baithak', type: 'Furniture shop and owner’s desk', like: 'furniture shop', key: 'bai', font: "'Host Grotesk'", weight: 700, track: '-0.05em', room: 420, roomM: 130, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/baithak/', bg: '#e0ab95', ink: '#2a1510', btn: '#2a1510', btnInk: '#ffffff',
     line: 'Choose the wall and the sofa, and the room changes. Then see the same shop as its owner.',

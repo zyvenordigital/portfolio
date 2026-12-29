@@ -9,7 +9,7 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 // A real capture of the live site, with the site name set as live text in the same place.
 const screen = (s, view, d, first) => { const m = meta[`${s.key}-${view}-${d}`], W = m.w;
   return `<div class="screen ${d}" data-screen="${d}" style="aspect-ratio:${W}/${m.vh}"><img src="${shot(`${s.key}-${view}-${d}`)}" width="${W}" height="${m.vh}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} alt="${esc(s.name)} ${d === 'd' ? 'on a computer' : 'on a phone'}"><b class="mark" data-name="${esc(s.name)}" data-max="${d === 'd' ? s.room : s.roomM}" style="left:${m.x / W * 100}%;top:${(m.y + m.h / 2) / m.vh * 100}%;--fs:${m.size / W * 100};color:${m.color};font-family:${s.font},sans-serif;font-weight:${s.weight};letter-spacing:${s.track};${s.style || ''}">${esc(s.name)}</b></div>`; };
-const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 // A sample can sit in more than one category: its own trade, and E-commerce when it has a bag and takes orders.
 const catsOf = (s) => [s.cat, ...(s.shop ? ['E-commerce'] : [])];
 const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" data-cat="${catsOf(s).join('|')}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
@@ -39,6 +39,7 @@ const html = `<!DOCTYPE html>
 <meta name="theme-color" content="#101C4C">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><rect width='150' height='150' rx='26' fill='#F3F3EB'/><g transform='translate(75 75) scale(1.3) translate(-75 -74.8)'><path d='${LOGO}' fill='#244ADD' stroke='#244ADD' stroke-width='2' stroke-linejoin='round'/></g></svg>`)}">
 <style>
+${font('Bricolage Grotesque', '200 800; font-stretch: 75% 100%', '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2')}
 ${font('Host Grotesk', '300 800', '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')}
 ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}
