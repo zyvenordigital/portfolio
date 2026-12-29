@@ -15,6 +15,16 @@ export const SAMPLES = [
     open: 'Open the property site',
   },
   {
+    id: 'naap', shop: true, cat: 'Clothing', name: 'Naap', type: 'Bridal wear made to measure', like: 'bridal wear website', key: 'naa', font: "'Jost'", weight: 300, track: '-0.03em', room: 420, roomM: 150, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/naap/', bg: '#cdd6ad', ink: '#2b1026', btn: '#2b1026', btnInk: '#ffffff',
+    line: 'Pull the tailor’s tape and the bride walks up to you. Then choose the cloth, see the price and take your own measurements.',
+    viewsLabel: 'See',
+    views: [['bridal', 'Bridal'], ['walima', 'Walima', '#5a1a2b', '#ffffff', '#ffffff', '#2b1026'], ['mehndi', 'Mehndi', '#f4c0a6', '#2b1026', '#2b1026', '#ffffff'], ['price', 'Cloth and price', '#f6f0f4', '#2b1026', '#2b1026', '#ffffff'], ['measure', 'Measure yourself']],
+    can: ['See the same dress in another colour', 'Know the price, and if it will be ready for the wedding', 'Write down eight measurements with a picture to follow'],
+    test: 'Pull the yellow tape, choose Emerald and press “Have this made”. Then enter a wedding date.',
+    open: 'Open the bridal studio',
+  },
+  {
     id: 'jhoola', shop: true, cat: 'Clothing', name: 'Jhoola', type: 'Children’s clothes on a merry-go-round', like: 'children’s clothes shop', key: 'jho', font: "'Unbounded'", weight: 700, track: '-0.05em', room: 420, roomM: 150, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/jhoola/', bg: '#cfc6ee', ink: '#2a1f4a', btn: '#2a1f4a', btnInk: '#ffffff',
     line: 'Real children’s clothes ride a merry-go-round. Spin it, stop it and pick one.',
