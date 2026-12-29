@@ -5,7 +5,37 @@ export const INSTAGRAM = 'zyvenordigitalofficial';
 export const HERO = [['roshandan', 'dusk'], ['zargul', 'ring']]; // the computer and phone in the opening
 export const SAMPLES = [
   {
-    id: 'roshandan', cat: 'Real estate', name: 'Roshandan', type: 'Real estate website and CRM', like: 'real estate website', key: 'ros', font: "'Mona Sans Variable'", weight: 680, track: '-0.02em', style: 'font-stretch:118%', room: 210, roomM: 215, takesName: true,
+    id: 'marla', cat: 'CRM', also: ['Real estate'], name: 'Marla', type: 'Property dealer’s CRM on a 3D map', like: 'property dealer’s CRM', key: 'mar', font: "'Schibsted Grotesk'", weight: 800, track: '-0.045em', room: 230, roomM: 150, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/marla/', bg: '#d9e6c4', ink: '#17324a', btn: '#17324a', btnInk: '#ffffff',
+    line: 'Choose a buyer and the plots that fit rise from the map, with the WhatsApp message ready.',
+    viewsLabel: 'Show',
+    views: [['buyer', 'A buyer'], ['map', 'The colony'], ['deals', 'Deals', '#f1f4ee', '#17324a', '#17324a', '#ffffff'], ['money', 'Money', '#f1f4ee', '#17324a', '#17324a', '#ffffff'], ['night', 'Night', '#131d31', '#eaf0f7', '#eaf0f7', '#17324a']],
+    can: ['See which plots fit each buyer, and which buyers fit each plot', 'Drag a deal from visit to token to sold', 'Know the commission that is still to come'],
+    test: 'Choose Hamza Qureshi and move his budget. Then press “Send 3 on WhatsApp”.',
+    open: 'Open the property CRM',
+  },
+  {
+    id: 'rabta', cat: 'CRM', name: 'Rabta', type: 'Follow-up CRM for WhatsApp leads', like: 'CRM for WhatsApp leads', key: 'rab', font: "'Funnel Display'", weight: 800, track: '-0.05em', room: 240, roomM: 165, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/rabta/', bg: '#ff8a66', ink: '#1c1433', btn: '#1c1433', btnInk: '#ffffff',
+    line: 'One person at a time, warmest first. The screen turns blue when a customer is going cold.',
+    viewsLabel: 'Show',
+    views: [['next', 'Warm'], ['cold', 'Cold', '#8fa9ea', '#1c1433', '#1c1433', '#ffffff'], ['everyone', 'Everyone', '#fbe08d', '#1c1433', '#1c1433', '#ffffff'], ['ads', 'Ads', '#f4f2f7', '#1c1433', '#1c1433', '#ffffff']],
+    can: ['Always know who to answer next', 'Answer in Roman Urdu with one tap', 'See which ad really brings customers'],
+    test: 'Press “Send on WhatsApp”, then choose when to be reminded. The next person comes by itself.',
+    open: 'Open the follow-up CRM',
+  },
+  {
+    id: 'safar', cat: 'CRM', name: 'Safar', type: 'Travel and Umrah agency CRM', like: 'travel agency CRM', key: 'saf', font: "'Overpass'", weight: 800, track: '-0.04em', room: 250, roomM: 185, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/safar/', bg: '#ffcb1f', ink: '#17181a', btn: '#17181a', btnInk: '#ffffff',
+    line: 'A departure board for the office. It shows which group is ready to fly and who still owes a paper.',
+    viewsLabel: 'Show',
+    views: [['board', 'Departures'], ['papers', 'Papers', '#f3f3f1', '#17181a', '#17181a', '#ffffff'], ['rooms', 'Rooms', '#dbe6f3', '#17181a', '#17181a', '#ffffff'], ['quote', 'Quotes']],
+    can: ['Tick passports, visas and tickets as they arrive', 'Put families together in hotel rooms with one tap', 'Make a price for one person and send it on WhatsApp'],
+    test: 'Open Jeddah, tap a missing paper, then open Rooms and press “Keep families together”.',
+    open: 'Open the travel CRM',
+  },
+  {
+    id: 'roshandan', cat: 'Real estate', also: ['CRM'], name: 'Roshandan', type: 'Real estate website and CRM', like: 'real estate website', key: 'ros', font: "'Mona Sans Variable'", weight: 680, track: '-0.02em', style: 'font-stretch:118%', room: 210, roomM: 215, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/roshandan/', bg: '#0b3a40', ink: '#ffffff', btn: '#ffb74d', btnInk: '#231503',
     line: 'Drag the sun across the sky and the house goes from sunrise to night.',
     viewsLabel: 'Choose a time',
@@ -85,7 +115,7 @@ export const SAMPLES = [
     open: 'Open the builder’s site',
   },
   {
-    id: 'dehleez', cat: 'Real estate', name: 'Dehleez', type: 'Real estate website and CRM', like: 'real estate website with a CRM', key: 'deh', font: "'Red Hat Display'", weight: 800, track: '-0.03em', room: 210, roomM: 215, takesName: true,
+    id: 'dehleez', cat: 'Real estate', also: ['CRM'], name: 'Dehleez', type: 'Real estate website and CRM', like: 'real estate website with a CRM', key: 'deh', font: "'Red Hat Display'", weight: 800, track: '-0.03em', room: 210, roomM: 215, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/dehleez/', bg: '#c4dbe3', ink: '#14262d', btn: '#b23c20', btnInk: '#ffffff',
     line: 'Choose a property on a 3D model of the society. The enquiry lands in the CRM.',
     viewsLabel: 'Move through it',

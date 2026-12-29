@@ -33,6 +33,9 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 | `shaandar/` | Groom and menswear | Drag across one outfit to change the wedding event |
 | `zargul/` | Jewellery | Tap a piece in the photo and turn it in 3D |
 | `qadam/` | Real estate | Walk through a house from the street to the roof, look around, measure |
+| `marla/` | CRM, real estate | A 3D colony map; pick a buyer and the plots that fit rise up, deals board, today's visits, commission |
+| `rabta/` | CRM, any small business | One lead at a time by warmth, ready WhatsApp answers, everyone from warm to cold, cost per customer by ad |
+| `safar/` | CRM, travel and Umrah agencies | Departure board, papers, payments, hotel rooms, quotes |
 | `naap/` | E-commerce, bridal and formal wear | Pull a tailor's tape and the models walk up, choose cloth, colour and handwork, see price and ready date, measure yourself, book a fitting |
 | `jhoola/` | E-commerce, children's clothes | Spin a merry-go-round of real clothes, get the size from the child's height, gift wrap, order |
 | `khoonti/` | E-commerce, menswear | Push a rail of real clothes, turn a piece, find a size with your own shirt, order |
@@ -69,3 +72,5 @@ The photographs in Khoonti are from Unsplash (Unsplash License), cut out and rec
 The photographs in Jhoola are from Unsplash (Unsplash License), cut out and recoloured. Its fonts are Unbounded and Onest (SIL Open Font License). It uses three.js (MIT).
 
 The photographs in Naap are from Unsplash (Unsplash License), cut out and recoloured. The people in them have no link to the sample. Its font is Jost (SIL Open Font License).
+
+The three CRMs keep their sample data in the visitor's browser only (`localStorage`); all people, prices and phone numbers are invented. House photographs in Marla are from Unsplash (Unsplash License) and it uses three.js (MIT). Fonts: Schibsted Grotesk, Funnel Display, Overpass and Overpass Mono (SIL Open Font License).

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rabta, answer the right person first</title>
+<meta name="description" content="A follow-up CRM for small businesses. It shows one person at a time, warmest first, with the WhatsApp answer ready. A design sample by Zyvenor Digital.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/rabta/">
+<meta property="og:type" content="website"><meta property="og:title" content="Who is going cold?"><meta property="og:description" content="One person at a time, with the WhatsApp answer ready."><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/rabta/"><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/rabta/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8a66"><link rel="preload" href="fonts/funnel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head><body>
+<header id="bar"><a class="brand" href="#next" data-brand>Rabta</a><nav id="tabs" aria-label="Main"><a href="#next">Next</a><a href="#everyone">Everyone</a><a href="#ads">Ads</a><a href="#answers">Answers</a></nav><p id="prog" role="status"></p><button type="button" class="btn" id="new">Add a person</button></header>
+<main>
+<section id="v-next" class="view"><h1 class="vh">The next person to answer</h1><div id="card"></div><div id="strip"><span>Warm</span><div id="line"></div><span>Cold</span></div></section>
+<section id="v-everyone" class="view" hidden><div class="hd"><h1>Everyone, from warm to cold</h1><p id="es"></p></div><div id="map" aria-label="People by days since the last message and by worth"></div><div class="tools"><input type="text" id="s" placeholder="Name or city" aria-label="Name or city" autocomplete="off"><div id="f" role="group" aria-label="Show"></div></div><ul id="list"></ul></section>
+<section id="v-ads" class="view" hidden></section>
+<section id="v-answers" class="view" hidden></section>
+</main>
+<dialog id="new-d" aria-labelledby="nh"><form id="nf" novalidate><h2 id="nh">Add a person</h2><div><label for="n-name">Name</label><input type="text" id="n-name" maxlength="40" autocomplete="off" aria-describedby="e1"><p class="err" id="e1"></p></div><div><label for="n-msg">What did they write?</label><textarea id="n-msg" rows="3" aria-describedby="e2" placeholder="Paste the message from WhatsApp"></textarea><p class="err" id="e2"></p></div><div class="two"><div><label for="n-worth">Worth, in rupees</label><input type="number" id="n-worth" inputmode="numeric" min="0" step="10000" value="700000"></div><div><label for="n-ad">Came from</label><select id="n-ad"></select></div></div><div class="row"><button class="btn" type="submit">Save and answer</button><button class="btn line" type="button" data-x>Cancel</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="content.js"></script><script src="app.js"></script>
+<noscript><p style="padding:90px 20px">This CRM needs JavaScript.</p></noscript>
+</body></html>
