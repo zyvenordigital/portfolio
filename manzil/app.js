@@ -54,7 +54,7 @@ const flat=()=>{root.classList.add('flat');$('#choose').style.top='0'};
 /* where the picture sits: x, y and height in pixels, for each part of the scroll */
 function look(){const m=W<861,cover=Math.max(W*1.5,H);let K;
   if(m){const s=Math.max(H*1.34,W*1.5),x=s=>W/2-s/1.5*.452,e=H-$('#pick').offsetHeight-58;K=[[0,x(H*.84),H*.24,H*.84],[.10,x(H*.84),H*.24,H*.84],[.24,x(s),H-s,s],[.70,x(s),-.03*s,s],[.86,W/2-e*1.16/3,58-e*.12,e*1.16],[1,W/2-e*1.16/3,58-e*.12,e*1.16]]}
-  else{const e=H;K=[[0,W*.27,-cover*.06,cover],[.05,W*.27,-cover*.06,cover],[.24,0,H-cover,cover],[.70,0,-cover*.05,cover],[.86,W*.045,0,e],[1,W*.045,0,e]]}
+  else{const e=Math.min(H,(W*.495-68)*1.5);K=[[0,W*.27,-cover*.06,cover],[.05,W*.27,-cover*.06,cover],[.24,0,H-cover,cover],[.70,0,-cover*.05,cover],[.86,W*.045,H-e,e],[1,W*.045,H-e,e]]}
   let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const t=ss(K[i][0],K[i+1][0],p),a=K[i],b=K[i+1];
   const rise=clamp((p-.24)/.42);return{x:mix(a[1],b[1],t),y:mix(a[2],b[2],t),s:mix(a[3],b[3],t),h1:rise*76,h2:clamp((p-.30)/.42)*76,n:ss(.72,.84,p),r:mix(1.15,-.15,ss(.09,.25,p)),pk:ss(.86,.92,p)}}
 let V=null;const caps=$$('.cap'),op=$('#open'),lev=$('#level'),pick=$('#pick');
