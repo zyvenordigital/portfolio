@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qadam, walk through the house from anywhere</title>
+<meta name="description" content="Scroll to walk through a courtyard house in Lahore, from the street to the roof. Look around, measure any wall, then book a visit.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/qadam/">
+<meta property="og:title" content="Walk through the house from anywhere"><meta property="og:description" content="Scroll to walk, drag to look around, tap to measure. From the street to the roof."><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/qadam/preview.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/qadam/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2433">
+<link rel="preload" href="fonts/familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/street.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.walk{height:100svh}.bar,.map,.cap{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#plan">Skip the walk</a>
+<header class="nav" id="nav"><a class="brand" href="#top" data-brand>Qadam</a>
+<nav id="menu" aria-label="Main"><a href="#plan">Floor plan</a><a href="#price">Price</a><a href="#papers">Papers</a></nav>
+<a class="btn" href="#visit">Book a visit</a><button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></header>
+<main id="top">
+<section class="walk" id="walk" aria-label="Walk through the house"><div class="pin" id="pin">
+  <img id="still" src="img/street.webp" alt="A brick house in Lahore at dusk, its front door open and the lights on" width="1760" height="1100" fetchpriority="high">
+  <canvas id="cv" tabindex="0" role="img" aria-label="Inside the house. Scroll to walk, drag or use the left and right arrow keys to look around."></canvas>
+  <div class="open" id="open"><h1>Walk through the house from anywhere.</h1><p id="how">Scroll to walk. Drag to look around.</p><div class="acts"><button class="btn" type="button" id="begin">Walk me through</button><a class="btn ghost" href="#plan">See the floor plan</a></div></div>
+  <div class="cap" id="cap" aria-live="polite"><h2 id="cn">The street</h2><p class="sz" id="cs"></p><p id="ct"></p></div>
+  <div class="side"><p class="steps" id="steps"></p><button class="map" id="map" type="button" aria-label="Open the floor plan"></button></div>
+  <div class="bar" id="bar" role="toolbar" aria-label="Walk tools"><button type="button" id="play" aria-pressed="false">Walk</button><button type="button" id="ruler" aria-pressed="false">Measure</button><button type="button" id="share">Send this view</button></div>
+  <div class="tip" id="tip" role="status"></div><div class="marks" id="marks" aria-hidden="true"></div>
+</div></section>
+
+<section class="plan" id="plan"><div class="wrap pc"><div class="draw" id="draw"></div><div class="pt"><h2>Every room opens to the sehan</h2><p class="lead">Tap a room to see it. The upstairs bedroom over the parking is not part of the walk.</p><div class="rooms" id="rooms" role="group" aria-label="Rooms"></div><div class="rv" id="rv" aria-live="polite"></div></div></div></section>
+
+<section class="price wrap" id="price"><div class="ph"><p class="tag" id="stat"></p><h2 id="amount"></h2><p id="what"></p></div><ol class="pay" id="pay"></ol></section>
+
+<section class="papers" id="papers"><img src="img/court.webp" alt="The sehan with its tree and pool, looking into the lounge" loading="lazy" width="1760" height="1100"><div class="pp"><h2>See the papers before you pay a rupee</h2><p>Ask for copies on WhatsApp and check them with your own lawyer.</p><ul id="pl"></ul><a class="btn" id="pa" target="_blank" rel="noopener">Ask for the papers</a></div></section>
+
+<section class="visit" id="visit"><div class="wrap vc"><div><h2>Now walk it for real</h2><p>Come to the house, or have us carry the phone from room to room on a video call.</p><div class="found" id="found"></div></div><form id="form" novalidate></form></div></section>
+</main>
+<footer><div class="wrap"><p class="big" data-brand aria-hidden="true">Qadam</p><p id="note"></p></div></footer>
+<script src="content.js"></script><script src="walk.js"></script><script src="tour.js"></script><script src="app.js"></script>
+</body></html>

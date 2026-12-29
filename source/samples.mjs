@@ -15,6 +15,16 @@ export const SAMPLES = [
     open: 'Open the property site',
   },
   {
+    id: 'qadam', cat: 'Real estate', name: 'Qadam', type: 'House walk-through', like: 'house walk-through website', key: 'qad', font: "'Familjen Grotesk'", weight: 700, track: '-0.04em', room: 260, roomM: 160, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/qadam/', bg: '#8f2b1c', ink: '#ffffff', btn: '#ffd48a', btnInk: '#1b2433',
+    line: 'Scroll and you walk through the house, from the street to the roof.',
+    viewsLabel: 'Step inside',
+    views: [['sehan', 'Sehan'], ['lounge', 'Lounge'], ['kitchen', 'Kitchen'], ['roof', 'Roof'], ['plan', 'Floor plan']],
+    can: ['Look around every room by dragging', 'Measure any wall in feet', 'Book a visit or a live video call, in their own local time'],
+    test: 'Press “Walk me through”. Then tap “Measure” and touch both ends of the kitchen island.',
+    open: 'Walk through the house',
+  },
+  {
     id: 'manzil', cat: 'Real estate', name: 'Manzil', type: 'Apartment project', like: 'apartment project website', key: 'man', font: "'Geologica'", weight: 620, track: '-0.04em', room: 260, roomM: 190, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/manzil/', bg: '#1b3f9c', ink: '#ffffff', btn: '#e9bd90', btnInk: '#0f1c42',
     line: 'Scroll and a drawing becomes an eighteen floor tower. Then tap any flat on it.',

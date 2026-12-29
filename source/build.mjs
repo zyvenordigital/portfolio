@@ -9,7 +9,7 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 // A real capture of the live site, with the site name set as live text in the same place.
 const screen = (s, view, d, first) => { const m = meta[`${s.key}-${view}-${d}`], W = m.w;
   return `<div class="screen ${d}" data-screen="${d}" style="aspect-ratio:${W}/${m.vh}"><img src="${shot(`${s.key}-${view}-${d}`)}" width="${W}" height="${m.vh}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} alt="${esc(s.name)} ${d === 'd' ? 'on a computer' : 'on a phone'}"><b class="mark" data-name="${esc(s.name)}" data-max="${d === 'd' ? s.room : s.roomM}" style="left:${m.x / W * 100}%;top:${(m.y + m.h / 2) / m.vh * 100}%;--fs:${m.size / W * 100};color:${m.color};font-family:${s.font},sans-serif;font-weight:${s.weight};letter-spacing:${s.track};${s.style || ''}">${esc(s.name)}</b></div>`; };
-const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
 const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}" data-sample="${s.id}" data-cat="${s.cat}" style="--bg:${s.bg};--fg:${s.ink};--btn:${s.btn};--btn-ink:${s.btnInk}" aria-labelledby="${s.id}-t">
 <div class="show">${screen(s, s.views[0][0], 'd')}${screen(s, s.views[0][0], 'm')}</div>
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>

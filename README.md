@@ -50,4 +50,6 @@ Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans,
 
 The buildings in Roshandan, Manzil and Buniyad are original 3D renders made for these samples in Blender. Their fonts are Mona Sans, Geologica, Sofia Sans and Sofia Sans Extra Condensed (SIL Open Font License).
 
+The house in Qadam is an original 3D model made for this sample in Blender. Its furniture, plants, textures and sky are from Poly Haven (CC0). Its font is Familjen Grotesk (SIL Open Font License).
+
 The food photos in Subah were made with AI for this sample. Its font is Baloo Bhaijaan 2 (SIL Open Font License).
