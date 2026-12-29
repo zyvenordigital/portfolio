@@ -47,6 +47,7 @@ ${font('Archivo', '100 900;font-style:italic;font-stretch:62% 125%', '@fontsourc
 ${font('Mona Sans Variable', '200 900;font-stretch:75% 125%', '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2')}
 ${font('Geologica', '100 900', '@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2')}
 ${font('Sofia Sans Extra Condensed Variable', '100 900', '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2')}
+${font('Baloo Bhaijaan 2 Variable', '400 800', '@fontsource-variable/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-wght-normal.woff2')}
 ${font('Lalezar', '400', '@fontsource/lalezar/files/lalezar-latin-400-normal.woff2')}
 :root{--navy:#101C4C;--pad:clamp(18px,4vw,72px);color-scheme:light}
 *{box-sizing:border-box;min-width:0}

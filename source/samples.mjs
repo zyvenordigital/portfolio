@@ -85,6 +85,16 @@ export const SAMPLES = [
     open: 'Open the skincare store',
   },
   {
+    id: 'subah', cat: 'Food and drink', name: 'Subah Bakery', type: 'Bakery with home delivery', like: 'bakery home delivery website', key: 'sub', font: "'Baloo Bhaijaan 2 Variable'", weight: 800, track: '-0.01em', room: 420, roomM: 250, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/subah/', bg: '#ffd447', ink: '#17261e', btn: '#0b5a3c', btnInk: '#ffffff',
+    line: 'A very fast shop for milk, eggs, bread, chai and parathay, with orders on WhatsApp.',
+    viewsLabel: 'Move through it',
+    views: [['shop', 'Daily items'], ['chai', 'Chai and parathay'], ['order', 'The order'], ['owner', 'Owner’s page']],
+    can: ['Order breakfast in under a minute', 'Repeat the last order with one tap', 'The owner changes a price or marks an item finished'],
+    test: 'Add doodh and anday, fill in any address, and read the order it writes. Then change a price on the owner’s page.',
+    open: 'Open the bakery shop',
+  },
+  {
     id: 'thandak', cat: 'Food and drink', name: 'Thandak', type: 'Juice bar and cafe', like: 'juice bar website', key: 'tha', font: "'Lalezar'", weight: 400, track: '0', room: 540, roomM: 160, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/thandak/', bg: '#ffb31a', ink: '#3d1400', btn: '#3d1400', btnInk: '#ffb31a',
     line: 'Tip the glass and it refills with a new drink, in 3D.',
