@@ -75,6 +75,16 @@ export const SAMPLES = [
     open: 'Open the jewellery shop',
   },
   {
+    id: 'jora', cat: 'Shoes', name: 'Jora', type: 'Handmade shoe store', like: '3D shoe store', key: 'jor', font: "'Gabarito'", weight: 900, track: '-0.04em', room: 420, roomM: 180, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/jora/', bg: '#e3a92f', ink: '#241505', btn: '#241505', btnInk: '#ffffff',
+    line: 'Swipe and the next pair walks in. Open one, turn it, and put your name inside.',
+    viewsLabel: 'Choose a pair',
+    views: [['peshawari', 'Peshawari', '#e3a92f', '#241505', '#241505', '#ffffff'], ['khussa', 'Khussa', '#f0bfae', '#3a0d10', '#3a0d10', '#ffffff'], ['mirwah', 'Mehr', '#d2356a', '#ffffff', '#ffffff', '#241505'], ['kolhapuri', 'Kolhapuri', '#2f438c', '#ffffff', '#ffffff', '#1b2440'], ['inside', 'Name inside', '#b7c68b', '#1b2410', '#1b2410', '#ffffff']],
+    can: ['Turn every pair and see the sole', 'Have a name stamped inside the shoe', 'Order several pairs in one WhatsApp message'],
+    test: 'Swipe to the khussa, open it, and type your own name in “A name inside”.',
+    open: 'Open the shoe store',
+  },
+  {
     id: 'raftaar', cat: 'Shoes', name: 'Raftaar', type: 'Shoe brand', like: 'shoe website', key: 'raf', font: "'Archivo'", weight: 800, track: '-0.035em', style: 'font-style:italic;font-stretch:118%', room: 420, roomM: 230, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/raftaar/', bg: '#ffad26', ink: '#171a22', btn: '#171a22', btnInk: '#ffffff',
     line: 'Scroll and a 3D shoe goes from a dawn road to a wet night street.',

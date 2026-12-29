@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `subah`, `manzil`, `buniyad`, `roshandan`, `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
+`show` can be `jora`, `qadam`, `subah`, `manzil`, `buniyad`, `roshandan`, `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
 
 ## Thandak, the 3D juice bar
 
@@ -32,6 +32,8 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 | `dehleez/` | Real estate, with a CRM in `dehleez/crm/` | Choose a property on a 3D society map, and the enquiry lands in the CRM |
 | `shaandar/` | Groom and menswear | Drag across one outfit to change the wedding event |
 | `zargul/` | Jewellery | Tap a piece in the photo and turn it in 3D |
+| `qadam/` | Real estate | Walk through a house from the street to the roof, look around, measure |
+| `jora/` | Shoes | Five 3D pairs of Pakistani shoes walk past; open one, turn it, put a name inside, order |
 | `raftaar/` | Shoes | A 3D shoe goes from dawn to a wet night road as you scroll |
 | `thandak/` | Juice bar | Tip the 3D glass to pour the next drink |
 
@@ -49,6 +51,8 @@ The sample businesses are concepts. Their products and prices are invented.
 Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans, Archivo, Red Hat Display and Red Hat Text, SIL Open Font License.
 
 The buildings in Roshandan, Manzil and Buniyad are original 3D renders made for these samples in Blender. Their fonts are Mona Sans, Geologica, Sofia Sans and Sofia Sans Extra Condensed (SIL Open Font License).
+
+The shoes in Jora are original 3D models made for this sample; the leather texture is from Poly Haven (CC0). Fonts: Gabarito and Noto Nastaliq Urdu (SIL Open Font License). It uses three.js (MIT).
 
 The house in Qadam is an original 3D model made for this sample in Blender. Its furniture, plants, textures and sky are from Poly Haven (CC0). Its font is Familjen Grotesk (SIL Open Font License).
 

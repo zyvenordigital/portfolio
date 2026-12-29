@@ -45,6 +45,7 @@ ${font('Tenor Sans', '400', '@fontsource/tenor-sans/files/tenor-sans-latin-400-n
 ${font('Rakkas', '400', '@fontsource/rakkas/files/rakkas-latin-400-normal.woff2')}
 ${font('Archivo', '100 900;font-style:italic;font-stretch:62% 125%', '@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2')}
 ${font('Mona Sans Variable', '200 900;font-stretch:75% 125%', '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2')}
+${font('Gabarito', '400 900', '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2')}
 ${font('Geologica', '100 900', '@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2')}
 ${font('Sofia Sans Extra Condensed Variable', '100 900', '@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2')}
 ${font('Baloo Bhaijaan 2 Variable', '400 800', '@fontsource-variable/baloo-bhaijaan-2/files/baloo-bhaijaan-2-latin-wght-normal.woff2')}
