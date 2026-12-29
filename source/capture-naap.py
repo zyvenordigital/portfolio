@@ -12,6 +12,6 @@ with sync_playwright() as p:
     for d,w,h,s in(('d',1440,900,1),('m',390,844,2)):
         g=page(w,h,s);W=1200 if w>800 else 480
         for v,js in(('bridal','lab.go(0);lab.step(90)'),('walima','lab.go(1);lab.step(90)'),('mehndi','lab.go(3);lab.setCol(3,1);lab.step(90)'),('price',"lab.pick(0);document.querySelector('#o-date').value='2027-04-10';document.querySelector('#o-date').dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#make').scrollIntoView()"),('measure',"lab.line('chest');document.querySelector('#measure').scrollIntoView();scrollBy(0,innerWidth>800?40:0)")):
-            g.evaluate(js);g.wait_for_timeout(900);g.evaluate('document.activeElement.blur();lab.step(20)');g.wait_for_timeout(200);m=g.evaluate(META,'.brand');g.screenshot(path='/tmp/t.png');g.evaluate("document.querySelector('.brand').style.visibility=''");Image.open('/tmp/t.png').convert('RGB').resize((W,round(W*h/w)),Image.LANCZOS).save(f'shots/naa-{v}-{d}.webp',quality=84,method=6);out[f'naa-{v}-{d}']={**m,'w':w,'vh':h}
+            g.evaluate(js);g.wait_for_timeout(5000);g.evaluate('document.activeElement.blur();lab.step(14,40)');g.wait_for_timeout(200);m=g.evaluate(META,'.brand');g.screenshot(path='/tmp/t.png');g.evaluate("document.querySelector('.brand').style.visibility=''");Image.open('/tmp/t.png').convert('RGB').resize((W,round(W*h/w)),Image.LANCZOS).save(f'shots/naa-{v}-{d}.webp',quality=84,method=6);out[f'naa-{v}-{d}']={**m,'w':w,'vh':h}
         g.close()
 json.dump(out,open('shots/meta.json','w'),indent=0)
