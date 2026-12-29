@@ -35,6 +35,16 @@ export const SAMPLES = [
     open: 'Open the travel CRM',
   },
   {
+    id: 'rawana', cat: 'Travel', name: 'Rawana', type: 'Rent a car website', like: 'rent a car website', key: 'raw', font: "'Barlow Semi Condensed'", weight: 700, track: '-0.01em', room: 250, roomM: 185, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/rawana/', bg: '#0b5d44', ink: '#ffffff', btn: '#ffbf1f', btnInk: '#0f1613',
+    line: 'The customer picks a trip, sees the road, the right car and the fare, then books on WhatsApp.',
+    viewsLabel: 'Show',
+    views: [['start', 'Trips'], ['hunza', 'Hunza', '#0b5d44', '#ffffff', '#ffbf1f', '#0f1613'], ['road', 'The road', '#22282a', '#ffffff', '#ffbf1f', '#0f1613'], ['cars', 'Cars', '#e4e9e4', '#0f1613', '#0f1613', '#ffffff']],
+    can: ['Choose a trip and get a car that can do that road', 'Show the fare with fuel and driver nights before anyone calls', 'Send the whole booking to WhatsApp in one message'],
+    test: 'Choose Hunza, change the car, then drag along the road.',
+    open: 'Open the car rental website',
+  },
+  {
     id: 'roshandan', cat: 'Real estate', also: ['CRM'], name: 'Roshandan', type: 'Real estate website and CRM', like: 'real estate website', key: 'ros', font: "'Mona Sans Variable'", weight: 680, track: '-0.02em', style: 'font-stretch:118%', room: 210, roomM: 215, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/roshandan/', bg: '#0b3a40', ink: '#ffffff', btn: '#ffb74d', btnInk: '#231503',
     line: 'Drag the sun across the sky and the house goes from sunrise to night.',

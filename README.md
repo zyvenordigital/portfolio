@@ -36,6 +36,7 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 | `marla/` | CRM, real estate | A 3D colony map; pick a buyer and the plots that fit rise up, deals board, today's visits, commission |
 | `rabta/` | CRM, any small business | One lead at a time by warmth, ready WhatsApp answers, everyone from warm to cold, cost per customer by ad |
 | `safar/` | CRM, travel and Umrah agencies | Departure board, papers, payments, hotel rooms, quotes |
+| `rawana/` | Rent a car, Islamabad | Choose a trip, road profile, fare estimate, fleet, WhatsApp booking. Car and place photos from Unsplash |
 | `naap/` | E-commerce, bridal and formal wear | Pull a tailor's tape and the models walk up, choose cloth, colour and handwork, see price and ready date, measure yourself, book a fitting |
 | `jhoola/` | E-commerce, children's clothes | Spin a merry-go-round of real clothes, get the size from the child's height, gift wrap, order |
 | `khoonti/` | E-commerce, menswear | Push a rail of real clothes, turn a piece, find a size with your own shirt, order |

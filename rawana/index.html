@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rawana Rent a Car, Islamabad: see the road and the fare first</title>
+<meta name="description" content="Rent a car in Islamabad for the city, Murree, Lahore, Swat, Naran, Hunza or Skardu. Choose your trip, see the road, the right car and the estimated fare, then book on WhatsApp.">
+<meta property="og:title" content="Rawana Rent a Car: see the road before you book">
+<meta property="og:description" content="Pick a trip, see the right car and the fare, book on WhatsApp.">
+<meta property="og:image" content="https://zyvenordigital.github.io/portfolio/rawana/preview.jpg">
+<meta name="theme-color" content="#0b5d44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d44'/%3E%3Cpath d='M9 27 14 5h4l5 22' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 9v4m0 5v5' stroke='%23ffbf1f' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/c700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="#main"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" class="b-bg"/><path d="M9 27 14 5h4l5 22" class="b-l"/><path d="M16 9v4m0 5v5" class="b-y"/></svg><span><b data-name>Rawana</b> <small data-tag>Rent a car</small></span></a>
+  <nav aria-label="Main"><a href="#road">The road</a><a href="#cars">Cars</a><a href="#rates">City rates</a><a href="#how">How to book</a></nav>
+  <a class="btn small" id="topWa" target="_blank" rel="noopener">WhatsApp us</a>
+</header>
+
+<main id="main">
+<section class="hero wrap" aria-labelledby="h">
+  <div class="head">
+    <h1 id="h">Where are we driving you?</h1>
+    <p>Pick a trip. See the car that suits the road and the fare before you call.</p>
+  </div>
+
+  <div class="board" role="group" aria-label="Choose your trip">
+    <p class="board-top"><span>From Islamabad</span><span>km</span></p>
+    <ul id="trips"></ul>
+  </div>
+
+  <div class="stage">
+    <p class="big" id="bigName" aria-hidden="true"></p>
+    <div class="carbox"><img id="heroCar" alt="" width="1200" height="404"></div>
+    <div class="asphalt" id="asphalt" aria-hidden="true"></div>
+    <div class="carline">
+      <button type="button" class="round" id="prev" aria-label="Previous car">‹</button>
+      <div aria-live="polite"><h2 id="carName"></h2><p id="carFacts"></p></div>
+      <button type="button" class="round" id="next" aria-label="Next car">›</button>
+    </div>
+    <p class="fit" id="fit" role="status"></p>
+  </div>
+
+  <form class="book" id="book" aria-label="Your booking">
+    <label><span>Start date</span><input type="date" id="from" required></label>
+    <label><span>Return date</span><input type="date" id="to" required></label>
+    <label class="wide"><span>Pick-up from</span><input id="place" placeholder="e.g. G-11, or the airport" autocomplete="street-address"></label>
+    <fieldset><legend>Who drives?</legend>
+      <label><input type="radio" name="drv" value="with" checked><span>Our driver</span></label>
+      <label><input type="radio" name="drv" value="self"><span>Self-drive</span></label>
+    </fieldset>
+    <div class="total">
+      <p><span id="days"></span><output id="fare" for="from to"></output></p>
+      <details><summary>What is in this?</summary><dl id="lines"></dl><p>An estimate. Tolls and parking are extra. The final fare is confirmed on WhatsApp.</p></details>
+    </div>
+    <button class="btn" type="submit">Book on WhatsApp</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<section id="road" class="road" aria-labelledby="rh">
+  <div class="wrap">
+    <div class="road-head"><h2 id="rh">The road to Murree</h2><p id="roadNote"></p><p class="warn" id="winter"></p></div>
+    <figure class="place"><img id="placeImg" alt="" width="1200" height="771" loading="lazy"></figure>
+    <dl class="facts"><div><dt>Each way</dt><dd id="fKm"></dd></div><div><dt>Driving time</dt><dd id="fTime"></dd></div><div><dt>Highest point</dt><dd id="fHigh"></dd></div><div><dt>Plan at least</dt><dd id="fDays"></dd></div></dl>
+    <div class="profile">
+      <svg id="prof" role="img" aria-label=""></svg>
+    </div>
+    <label class="drive"><span>Drive along the road</span><input type="range" id="scrub" min="0" max="1000" value="0"></label>
+    <p class="now" id="now" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="cars" class="wrap sec" aria-labelledby="ch">
+  <div class="sec-head"><h2 id="ch">Our cars</h2>
+    <div class="chips" role="group" aria-label="Show cars" id="filters"></div></div>
+  <ul class="fleet" id="fleet"></ul>
+  <p class="small-note">Day rates include a driver for 10 hours in the city. Fuel is extra.</p>
+</section>
+
+<section id="rates" class="rates" aria-labelledby="pk">
+  <div class="wrap">
+    <h2 id="pk">City rates, fixed</h2>
+    <ul id="packs"></ul>
+  </div>
+</section>
+
+<section id="how" class="wrap sec how" aria-labelledby="hw">
+  <h2 id="hw">How to book</h2>
+  <ol>
+    <li><h3>Send your trip</h3><p>Choose it above and press Book. The WhatsApp message writes itself.</p></li>
+    <li><h3>Get the car and fare</h3><p>We confirm the car, its number, the driver's name and the final price.</p></li>
+    <li><h3>Pay the advance, travel</h3><p>A part is paid to hold the date. The rest is paid at the end of the trip.</p></li>
+  </ol>
+  <div class="need">
+    <div><h3>With our driver</h3><p>Your CNIC and pick-up address. That is all.</p></div>
+    <div><h3>Self-drive</h3><p>CNIC, driving licence, a refundable deposit and one local reference. City, Lahore and Murree only.</p></div>
+  </div>
+</section>
+
+<section class="wrap sec faq" aria-labelledby="qa">
+  <h2 id="qa">Questions people ask</h2>
+  <details><summary>Is fuel included?</summary><p>No. The estimate above adds fuel at the price shown in “What is in this?”, so you know roughly what the trip will cost in total.</p></details>
+  <details><summary>Who pays for the driver's food and room?</summary><p>For trips out of the city there is a fixed night charge. It is already in the estimate, so the driver will not ask you for more.</p></details>
+  <details><summary>What if the road is closed?</summary><p>If our office cannot send a car because a road is closed, the advance moves to a new date or is returned.</p></details>
+  <details><summary>Can I change the car later?</summary><p>Yes, if the other car is free on your date. The fare changes with the car.</p></details>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-big">Ready when you are.</p>
+    <a class="btn" id="footWa" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    <p class="fine">A sample website by <a href="https://zyvenordigital.github.io/portfolio/">Zyvenor Digital</a>. <span data-name>Rawana</span> is a made-up business: rates, policies and fuel price are examples. Car and place photos are from Unsplash, so number plates are blank and models may differ from a real fleet.</p>
+  </div>
+</footer>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
