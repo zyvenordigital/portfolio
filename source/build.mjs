@@ -44,6 +44,7 @@ ${font('Schibsted Grotesk', '400 900', '@fontsource-variable/schibsted-grotesk/f
 ${font('Funnel Display', '300 800', '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2')}
 ${font('Overpass', '100 900', '@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2')}
 ${font('Barlow Semi Condensed', '700', '@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-700-normal.woff2')}
+${font('Parkinsans Variable', '300 800', '@fontsource-variable/parkinsans/files/parkinsans-latin-wght-normal.woff2')}
 ${font('Jost', '100 900', '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2')}
 ${font('Unbounded', '200 900', '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2')}
 ${font('Host Grotesk', '300 800', '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')}

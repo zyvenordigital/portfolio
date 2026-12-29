@@ -37,6 +37,7 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 | `rabta/` | CRM, any small business | One lead at a time by warmth, ready WhatsApp answers, everyone from warm to cold, cost per customer by ad |
 | `safar/` | CRM, travel and Umrah agencies | Departure board, papers, payments, hotel rooms, quotes |
 | `rawana/` | Rent a car, Islamabad | Choose a trip, road profile, fare estimate, fleet, WhatsApp booking. Car and place photos from Unsplash |
+| `sirhana/` | Bed linen and towels, Faisalabad | Dress a real bed photo in seven colours, lamp at night, mattress size check, cloth samples, bag, checkout, WhatsApp order. Photos from Unsplash, recoloured |
 | `naap/` | E-commerce, bridal and formal wear | Pull a tailor's tape and the models walk up, choose cloth, colour and handwork, see price and ready date, measure yourself, book a fitting |
 | `jhoola/` | E-commerce, children's clothes | Spin a merry-go-round of real clothes, get the size from the child's height, gift wrap, order |
 | `khoonti/` | E-commerce, menswear | Push a rail of real clothes, turn a piece, find a size with your own shirt, order |

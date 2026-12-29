@@ -35,6 +35,16 @@ export const SAMPLES = [
     open: 'Open the travel CRM',
   },
   {
+    id: 'sirhana', shop: true, cat: 'Home textiles', name: 'Sirhana', type: 'Bed linen and towel shop', like: 'bed linen shop', key: 'sir', font: "'Parkinsans Variable'", weight: 700, track: '-0.03em', room: 420, roomM: 190, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/sirhana/', bg: '#2f4272', ink: '#ffffff', btn: '#dda536', btnInk: '#1b1e24',
+    line: 'The customer dresses a real bed in different colours and the whole shop changes with it.',
+    viewsLabel: 'Show',
+    views: [['bed', 'The bed'], ['match', 'Another match', '#a3b78c', '#1b1e24', '#1b1e24', '#ffffff'], ['lamp', 'Lamp on', '#8d2b3c', '#ffffff', '#ffd98f', '#1b1e24'], ['item', 'One product', '#d6959a', '#1b1e24', '#1b1e24', '#ffffff'], ['size', 'Mattress size', '#eef0f2', '#1b1e24', '#1b1e24', '#ffffff']],
+    can: ['See sheet, pillowcases and throw together before buying', 'Check which sheet size tucks under their own mattress', 'Pay on delivery, or ask for cloth samples first'],
+    test: 'Press “Suggest a match” a few times, turn on the lamp, then add the bed and go to checkout.',
+    open: 'Open the bed linen shop',
+  },
+  {
     id: 'rawana', cat: 'Travel', name: 'Rawana', type: 'Rent a car website', like: 'rent a car website', key: 'raw', font: "'Barlow Semi Condensed'", weight: 700, track: '-0.01em', room: 250, roomM: 185, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/rawana/', bg: '#0b5d44', ink: '#ffffff', btn: '#ffbf1f', btnInk: '#0f1613',
     line: 'The customer picks a trip, sees the road, the right car and the fare, then books on WhatsApp.',

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sirhana, bed linen from Faisalabad</title>
+<meta name="description" content="Choose the sheet, pillowcases and throw and see them on a real bed. Cotton bed linen from Faisalabad, in every bed size, with cash on delivery.">
+<meta property="og:title" content="Sirhana: dress the bed before you buy">
+<meta property="og:description" content="Choose the sheet, pillowcases and throw, and see them on a real bed.">
+<meta property="og:image" content="https://zyvenordigital.github.io/portfolio/sirhana/preview.jpg">
+<meta name="theme-color" content="#2f4272">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f4272'/%3E%3Cpath d='M5 9q11 4 22 0-3 7 0 14-11-4-22 0 3-7 0-14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/bed.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8q13 5 26 0-4 8 0 16-13-5-26 0 4-8 0-16z"/></svg><b data-name>Sirhana</b></a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#size">Find your size</a><a href="#feel">Cloth samples</a><a href="#help">Help</a></nav>
+  <button type="button" class="bagbtn" id="bagBtn" aria-haspopup="dialog">Bag<span id="bagN" hidden></span></button>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="home">
+  <section class="hero" aria-labelledby="h">
+    <div class="view">
+      <div class="bed" id="bed" role="img" aria-label="A made bed">
+        <img src="img/bed.webp" width="1200" height="1710" alt="" fetchpriority="high">
+        <i data-p="0" style="--m:url(img/bed-s.webp)"></i><i data-p="1" style="--m:url(img/bed-p.webp)"></i><i data-p="2" style="--m:url(img/bed-t.webp)"></i>
+        <span class="dusk"></span><span class="glow"></span>
+      </div>
+      <button type="button" class="lamp" id="lamp" aria-pressed="false">Turn on the lamp</button>
+    </div>
+    <div class="dress">
+      <h1 id="h">Dress the bed before you buy</h1>
+      <form id="dress">
+        <div id="rows"></div>
+        <button type="button" class="tx" id="match">Suggest a match</button>
+        <fieldset class="seg"><legend>Size</legend><div id="hsize"></div></fieldset>
+        <div class="sum"><p><b id="hTotal" role="status"></b> <span class="all3">for all three</span></p><button class="btn">Add this bed</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="shop wrap" id="shop" aria-labelledby="shopH">
+    <h2 id="shopH">Everything for the bed, and the bath</h2>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="size" id="size" aria-labelledby="sizeH">
+    <div class="wrap two">
+      <div>
+        <h2 id="sizeH">Will the sheet tuck in?</h2>
+        <p>Measure the mattress, not the bed frame. We work out the rest.</p>
+        <form id="measure">
+          <label>Width <output id="oW"></output><input type="range" id="mW" min="30" max="84" value="72"></label>
+          <label>Length <output id="oL"></output><input type="range" id="mL" min="70" max="84" value="78"></label>
+          <label>Thickness <output id="oD"></output><input type="range" id="mD" min="4" max="16" value="8"></label>
+        </form>
+      </div>
+      <div class="fit">
+        <svg id="fitSvg" viewBox="70 22 500 178" role="img" aria-label="The bed seen from the foot"></svg>
+        <p class="say" id="fitSay" role="status"></p>
+        <a class="btn" id="fitGo"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feel wrap" id="feel" aria-labelledby="feelH">
+    <div>
+      <h2 id="feelH">Feel the cloth first</h2>
+      <p id="feelP"></p>
+      <a class="btn" id="feelGo" target="_blank" rel="noopener"></a>
+      <p class="note" id="feelNote" role="status"></p>
+    </div>
+    <div class="bits" id="bits" role="group" aria-label="Choose up to four cloths"></div>
+  </section>
+
+  <section class="mill" aria-labelledby="millH">
+    <img src="img/looms.webp" srcset="img/looms-s.webp 700w,img/looms.webp 1200w" sizes="(max-width:820px) 100vw,50vw" width="1200" height="1200" alt="Rows of looms in a weaving hall" loading="lazy">
+    <div>
+      <h2 id="millH">From cotton to cloth in one city</h2>
+      <p>The yarn is spun, woven, dyed and stitched in Faisalabad. When a sheet has a fault, we know which loom it came from.</p>
+      <img src="img/cones.webp" srcset="img/cones-s.webp 700w,img/cones.webp 1200w" sizes="(max-width:820px) 60vw,22vw" width="1200" height="1800" alt="Cones of cotton yarn on a rack" loading="lazy">
+    </div>
+  </section>
+
+  <section class="help wrap" id="help" aria-labelledby="helpH">
+    <h2 id="helpH">Before you order</h2>
+    <div id="ask"></div>
+  </section>
+</div>
+<div id="page" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big" id="footSay"></p>
+    <a class="btn" id="footGo" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    <nav class="fnav" aria-label="Footer"><a href="#shop">Shop</a><a href="#size">Find your size</a><a href="#feel">Cloth samples</a><a href="#help">Help</a></nav>
+    <p class="note">A sample website by <a href="https://zyvenordigital.github.io/portfolio/">Zyvenor Digital</a>. <span id="made">Sirhana is a made-up shop</span>: products, prices and policies are examples. Photos are from Unsplash, recoloured for this website.</p>
+  </div>
+</footer>
+
+<dialog id="bag" aria-labelledby="bagH"><div class="bagin">
+  <div class="bagtop"><h2 id="bagH">Your bag</h2><button type="button" class="x" id="bagX" aria-label="Close the bag">×</button></div>
+  <div id="bagBody"></div>
+</div></dialog>
+<p id="toast" role="status"></p>
+<noscript><p style="padding:20px">This shop needs JavaScript to show products and take orders.</p></noscript>
+<script src="content.js"></script><script src="app.js"></script>
+</body>
+</html>
