@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `roshandan`, `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
+`show` can be `manzil`, `buniyad`, `roshandan`, `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
 
 ## Thandak, the 3D juice bar
 
@@ -26,6 +26,8 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 | Folder | Business | Main idea |
 |---|---|---|
 | `roshandan/` | Real estate, with a CRM in `roshandan/crm/` | Drag the sun and the house changes from sunrise to night |
+| `manzil/` | Apartment project | Scroll and a drawing becomes an eighteen floor tower, then tap any flat on it |
+| `buniyad/` | Construction company | Scroll from empty land to opening night, then work out the cost |
 | `dehleez/` | Real estate, with a CRM in `dehleez/crm/` | Choose a property on a 3D society map, and the enquiry lands in the CRM |
 | `shaandar/` | Groom and menswear | Drag across one outfit to change the wedding event |
 | `zargul/` | Jewellery | Tap a piece in the photo and turn it in 3D |
@@ -45,4 +47,4 @@ The photographs in Shaandar, Zargul, Raftaar and Dehleez were made with an AI im
 The sample businesses are concepts. Their products and prices are invented.
 Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans, Archivo, Red Hat Display and Red Hat Text, SIL Open Font License.
 
-The house and property pictures in Roshandan are original 3D renders made for this sample in Blender. The font is Mona Sans (SIL Open Font License).
+The buildings in Roshandan, Manzil and Buniyad are original 3D renders made for these samples in Blender. Their fonts are Mona Sans, Geologica, Sofia Sans and Sofia Sans Extra Condensed (SIL Open Font License).

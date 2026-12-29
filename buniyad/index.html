@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buniyad, from empty land to open doors</title>
+<meta name="description" content="Scroll to watch a building go from bare land to opening night, then work out what yours would cost.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/buniyad/">
+<meta property="og:title" content="From empty land to open doors"><meta property="og:description" content="Scroll and the building goes up in front of you. Then work out what yours would cost."><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/buniyad/preview.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/buniyad/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#22201c">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="film/000.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.film{height:auto}.pin{position:relative}#cv{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#cost">Skip to the cost estimate</a>
+<header class="nav" id="nav"><a class="brand" href="#top" data-brand>Buniyad</a>
+<nav id="menu" aria-label="Main"><a href="#cost">Cost estimate</a><a href="#grey">Grey or complete</a><a href="#week">Weekly report</a><a href="#ask">Check your builder</a></nav>
+<a class="btn" href="#start">Send your plot</a><button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></header>
+<main id="top">
+<section class="film" id="film" aria-label="A building from empty land to opening night"><div class="pin">
+  <img id="still" src="film/000.webp" alt="Empty land at sunrise with a building plot marked out in string" width="1152" height="648" fetchpriority="high"><canvas id="cv" aria-hidden="true"></canvas>
+  <div class="open" id="open"><h1>From empty land to open doors.</h1><p>Scroll to watch us build. Then see what yours would cost.</p><a class="btn" href="#cost">Work out my cost</a></div>
+  <div class="caps" id="caps"></div>
+  <ol class="rail" id="rail" aria-label="Jump to a stage"></ol>
+</div></section>
+
+<section class="cost wrap" id="cost"><h2>What will yours cost?</h2><div class="cols"><form id="calc"></form><div class="out" id="out" aria-live="polite"></div></div></section>
+
+<section class="grey" id="grey"><div class="wrap gh"><h2>Grey structure or complete?</h2><p>Grey structure is the strong part: foundation, frame, brick and plaster. Complete means you can switch on the lights and move in.</p></div>
+  <div class="cmp" id="cmp"><img src="img/done.webp" alt="The finished building with glass front, stone fins and paving" width="1400" height="875" loading="lazy"><img src="img/grey.webp" alt="The same building as bare concrete and brick" width="1400" height="875" loading="lazy" id="gi"><span class="tag l">Grey structure</span><span class="tag rr">Complete</span><div class="bar" id="bar" aria-hidden="true"></div><input type="range" id="cr" min="0" max="100" value="50" aria-label="Compare grey structure with the complete building"></div></section>
+
+<section class="week wrap" id="week"><div class="wt"><h2>One photo and one page, every Saturday</h2><p>You may live in another city or another country. The report comes to your WhatsApp either way.</p><div class="wk" id="wk" role="group" aria-label="Choose a week"></div></div><div class="rep" id="rep" aria-live="polite"></div></section>
+
+<section class="ask" id="ask"><div class="wrap cols"><div><h2>Ask any builder these six things</h2><p>Ask us too. Tick what you have in writing.</p></div><div><ul id="ql"></ul><div class="qf"><p id="qc" aria-live="polite"></p><a class="btn" id="qs" target="_blank" rel="noopener">Send my open questions</a></div></div></div></section>
+
+<section class="start" id="start"><img src="film/062.webp" alt="" loading="lazy" width="1152" height="648"><div class="wrap"><form class="form" id="go"></form></div></section>
+</main>
+<footer><div class="wrap"><p class="big" data-brand aria-hidden="true">Buniyad</p><p id="note"></p></div></footer>
+<script src="content.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manzil, choose your flat on the building</title>
+<meta name="description" content="Scroll to build an eighteen floor apartment building, then tap any flat to see its price, plan and view.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/manzil/">
+<meta property="og:title" content="Choose your flat on the building itself"><meta property="og:description" content="Scroll and the building rises floor by floor. Then tap any flat for its price, plan and view."><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/manzil/preview.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/manzil/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b3f9c">
+<link rel="preload" href="fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.stage{height:auto}.pin{position:relative}#still{visibility:visible;opacity:.4}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to the flats</a>
+<header class="nav" id="nav"><a class="brand" href="#top" data-brand>Manzil</a>
+<nav id="menu" aria-label="Main"><a href="#choose">Choose a flat</a><a href="#view">The view</a><a href="#inside">Inside</a><a href="#pay">Payment plan</a></nav>
+<a class="btn" href="#visit">Book a visit</a><button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></header>
+<main id="top">
+<section class="stage" id="stage" aria-label="The building"><div class="pin">
+  <img id="still" src="img/still.webp" alt="Eighteen floor sandstone apartment building with an arched balcony for every flat, in the evening" width="800" height="1200">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="open" id="open"><h1>Choose your home while it rises.</h1><p>Scroll to build all eighteen floors. Then tap the flat you want.</p><a class="btn" href="#choose">Go to the flats</a></div>
+  <div class="level" id="level" aria-hidden="true"><b></b></div>
+  <div class="cap" data-a=".22" data-b=".37"><h2>An arcade at street level</h2><p>Shops and a cool, covered walk, with homes starting one floor up.</p></div>
+  <div class="cap" data-a=".42" data-b=".56"><h2>An arch for every balcony</h2><p>Deep enough for a table, and shaded through the hottest hours.</p></div>
+  <div class="cap" data-a=".60" data-b=".72"><h2>A garden on the roof</h2><p>Trees and shade above the last floor, open to every family.</p></div>
+  <div class="pick" id="pick" role="group" aria-label="Choose a flat"></div>
+  <span id="choose" class="mark"></span>
+</div></section>
+
+<section class="view" id="view"><div class="wrap"><h2 id="vt">What you see from the ninth floor</h2></div>
+  <div class="win" id="win"><img src="img/v9.webp" alt="City view through an arched balcony" width="1200" height="800" loading="lazy"><img src="img/v13.webp" alt="" aria-hidden="true" width="1200" height="800" loading="lazy"></div>
+  <div class="wrap lift"><label for="lift">Move between floors</label><input id="lift" type="range" min="1" max="18" step="1" value="9"><output id="lo" for="lift">Floor 9</output></div></section>
+
+<section class="inside wrap" id="inside"><div class="one"><img src="img/living.webp" alt="Living room with a dining table and tall windows onto arched balconies" width="1500" height="1000" loading="lazy"><div><h2>Rooms that open to the evening</h2><p>Glass from floor to ceiling, with the balcony outside keeping the sun off it.</p></div></div>
+  <div class="two"><figure><img src="img/arcade.webp" alt="Covered walk with stone arches and shop windows" width="1500" height="1000" loading="lazy"><figcaption>The street arcade, lit at dusk</figcaption></figure><figure><img src="img/roof.webp" alt="Roof garden under a timber pergola" width="1500" height="1000" loading="lazy"><figcaption>The roof garden</figcaption></figure></div></section>
+
+<section class="pay" id="pay"><div class="wrap"><div class="ph"><h2>Pay while it is built</h2><p id="pn"></p></div><div class="line" id="line"></div><a class="btn" id="pw" target="_blank" rel="noopener">Ask for this plan on WhatsApp</a></div></section>
+
+<section class="ask wrap" id="ask"><h2>Before you book</h2><div class="qs">
+<details><summary>Which approvals should I ask to see?</summary><p>The approved building plan, the land title and the authority’s permission to sell. Ask for copies and check them at the office that issued them.</p></details>
+<details><summary>What if handover is late?</summary><p>The sale agreement should name a handover month and say what the builder pays for each month after it. Read that page first.</p></details>
+<details><summary>Can I change flats after booking?</summary><p>Usually yes, while the flat you want is free. The difference in price is added to or taken from your next instalments.</p></details>
+<details><summary>Does the price include parking and utilities?</summary><p>Ask for this in writing. Parking, gas, electricity and water connections are often charged separately.</p></details>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap"><div><h2>Come and stand on the site</h2><p>Pick a day. We will show you the model flat and where your balcony will be.</p></div><form id="book" class="form"></form></div></section>
+</main>
+<footer><div class="wrap"><p id="note"></p></div><p class="big" data-brand aria-hidden="true">Manzil</p></footer>
+<script src="content.js"></script><script src="app.js"></script>
+</body></html>
