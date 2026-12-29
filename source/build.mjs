@@ -40,6 +40,7 @@ const html = `<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><rect width='150' height='150' rx='26' fill='#F3F3EB'/><g transform='translate(75 75) scale(1.3) translate(-75 -74.8)'><path d='${LOGO}' fill='#244ADD' stroke='#244ADD' stroke-width='2' stroke-linejoin='round'/></g></svg>`)}">
 <style>
 ${font('Bricolage Grotesque', '200 800; font-stretch: 75% 100%', '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2')}
+${font('Unbounded', '200 900', '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2')}
 ${font('Host Grotesk', '300 800', '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')}
 ${font('Familjen Grotesk', '400 700', '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2')}
 ${font('Public Sans', '100 900', '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2')}

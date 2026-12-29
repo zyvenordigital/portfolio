@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jhoola, children's clothes from 6 months to 6 years</title>
+<meta name="description" content="Spin the merry-go-round and pick what comes past. Set your child's height once and every piece shows the right size. Cash on delivery.">
+<link rel="canonical" href="https://zyvenordigital.github.io/portfolio/jhoola/">
+<meta property="og:type" content="website"><meta property="og:title" content="Give it a spin"><meta property="og:description" content="Children's clothes that come round to you."><meta property="og:url" content="https://zyvenordigital.github.io/portfolio/jhoola/"><meta property="og:image" content="https://zyvenordigital.github.io/portfolio/jhoola/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfc6ee"><link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#all">Skip to all clothes</a>
+<header id="nav"><a class="brand" href="#top" data-brand>Jhoola</a><nav aria-label="Main"><a href="#all">Shop</a><a href="#height">Find the size</a><a href="#know">Delivery</a></nav><button type="button" id="bagb">Bag</button></header>
+<main id="top">
+<h1 class="vh"><span data-brand>Jhoola</span>: children's clothes from 6 months to 6 years</h1>
+<section id="stage" aria-label="The merry-go-round"><img id="still" src="img/dress-0.webp" alt="Night garden frock" width="792" height="960" fetchpriority="high"><canvas id="cv" aria-hidden="true"></canvas>
+ <div id="front"><button type="button" class="arr" id="prev" aria-label="Previous piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div class="info" aria-live="polite"><h2 id="pn">Night garden frock</h2><p id="pc"></p></div><button type="button" class="arr" id="next" aria-label="Next piece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button><button type="button" class="btn" id="openb">Choose this</button></div>
+ <div id="panel" inert></div></section>
+<section id="all" class="wrap"><div class="hd"><h2>All eight riders</h2><p id="sizenow"></p></div><ul id="grid"></ul></section>
+<section id="height"><div class="wrap hg"><div class="hc"><h2>How tall today?</h2><p>Stand them against a wall, heels down, and mark the top of the head. We pick the size.</p><label for="cm">My child is <b id="cmv"></b></label><input type="range" id="cm" min="66" max="118" step="1" value="94"><p class="res" role="status">Size <b id="hs"></b></p><p id="hl"></p><label for="hp">Show it with the</label><select id="hp"></select><button type="button" class="btn" id="use">Use this size</button></div><div id="chart" aria-hidden="true"><div class="rule"></div><img id="hi" alt=""><i id="hm"><span></span></i><img id="hb" src="img/teddy-0.webp" alt=""><small id="ht">Bhalu, 50 cm</small></div></div></section>
+<section class="wrap close"><h2>Made for washing days</h2><ul><li><img src="photo/eyelet.webp" alt="Cotton eyelet with a small brown button" loading="lazy" width="1100" height="1600"><p>Eyelet cotton lets the air in.</p></li><li><img src="photo/smock.webp" alt="Hand smocking in pink and yellow thread" loading="lazy" width="1100" height="1600"><p>Smocking stretches while they grow.</p></li><li><img src="photo/trim.webp" alt="Strawberry print dress with a red trim" loading="lazy" width="1100" height="1600"><p>Trims are sewn flat, so nothing scratches.</p></li></ul></section>
+<section id="know" class="wrap"><h2>Good to know</h2><dl><div><dt>Delivery</dt><dd id="dl"></dd></div><div><dt>Payment</dt><dd>Cash when the parcel reaches you. Nothing to pay on this website.</dd></div><div><dt>They grew already?</dt><dd id="ex"></dd></div><div><dt>Gifts</dt><dd id="gf"></dd></div></dl></section>
+</main>
+<footer><div class="wrap"><p class="fb" data-brand>Jhoola</p><p id="note"></p></div></footer>
+<dialog id="bag" aria-labelledby="bt"><div class="bd"><div class="bh"><h2 id="bt">Your bag</h2><button type="button" class="tx" id="shut">Close</button></div><ul id="lines"></ul><div id="gift"><label class="chk"><input type="checkbox" id="g-on"> <span id="gt"></span></label><div id="gn"><label for="g-name">Name on the tag</label><input type="text" id="g-name" maxlength="24" autocomplete="off"></div></div><div id="sum"></div><form id="order" novalidate><div><label for="f-name">Your name</label><input type="text" id="f-name" autocomplete="name" maxlength="60" aria-describedby="e-name"><p class="err" id="e-name"></p></div><div><label for="f-phone">Mobile number</label><input id="f-phone" type="tel" autocomplete="tel" maxlength="18" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div><div><label for="f-addr">Full address with city</label><input type="text" id="f-addr" autocomplete="street-address" maxlength="160" aria-describedby="e-addr"><p class="err" id="e-addr"></p></div><button class="btn" type="submit">Order on WhatsApp</button></form></div></dialog>
+<script src="content.js"></script><script src="app.js"></script>
+<noscript><style>#cv,#front{display:none}</style></noscript>
+</body></html>

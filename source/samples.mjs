@@ -15,6 +15,16 @@ export const SAMPLES = [
     open: 'Open the property site',
   },
   {
+    id: 'jhoola', shop: true, cat: 'Clothing', name: 'Jhoola', type: 'Children’s clothes on a merry-go-round', like: 'children’s clothes shop', key: 'jho', font: "'Unbounded'", weight: 700, track: '-0.05em', room: 420, roomM: 150, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/jhoola/', bg: '#cfc6ee', ink: '#2a1f4a', btn: '#2a1f4a', btnInk: '#ffffff',
+    line: 'Real children’s clothes ride a merry-go-round. Spin it, stop it and pick one.',
+    viewsLabel: 'Ride with',
+    views: [['ride', 'Frock'], ['shirt', 'Shirt'], ['jumper', 'Jumper'], ['size', 'Find the size', '#f3c53d', '#2a1f4a', '#2a1f4a', '#ffffff']],
+    can: ['Spin the ride with a finger and stop at what they like', 'Get the right size from the child’s height', 'Send it as a gift, with a name on the tag'],
+    test: 'Spin the ride, choose the jumper and try Mustard. Then set your child’s height and press “Use this size”.',
+    open: 'Open the children’s shop',
+  },
+  {
     id: 'khoonti', shop: true, cat: 'Clothing', name: 'Khoonti', type: 'Menswear shop on one rail', like: 'menswear shop', key: 'kho', font: "'Bricolage Grotesque'", weight: 800, track: '-0.03em', style: 'font-stretch:75%', room: 420, roomM: 150, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/khoonti/', bg: '#bccacf', ink: '#16212a', btn: '#16212a', btnInk: '#ffffff',
     line: 'Push the rail and real clothes swing past. Take one down and turn it.',
