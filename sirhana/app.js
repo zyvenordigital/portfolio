@@ -17,7 +17,7 @@ const PARTS=[['sheet','Sheet'],['pillow','Pillows'],['throw','Throw']];let bed=s
 $('#rows').innerHTML=PARTS.map(([id,n],k)=>`<fieldset class="row"><legend>${n} <span id="pn${k}"></span></legend>${dots('part'+k,bed[k])}</fieldset>`).join('');
 $('#hsize').innerHTML=SIZES.map(s=>`<label><input type="radio" name="hsize" value="${s.name}" ${s.name===bsize?'checked':''}>${s.name}</label>`).join('');
 const three=()=>PARTS.reduce((s,[id])=>s+cost(item(id),bsize),0);
-function paint(){bed.forEach((c,k)=>{$(`#bed [data-p="${k}"]`).style.setProperty('--c',col(c).hex);$('#pn'+k).textContent=col(c).name;$(`[name=part${k}][value=${c}]`).checked=true});$('#hTotal').textContent=rs(three());$('#bed').setAttribute('aria-label',`A bed with a ${col(bed[0]).name.toLowerCase()} sheet, ${col(bed[1]).name.toLowerCase()} pillowcases and a ${col(bed[2]).name.toLowerCase()} throw`);wear(bed[0]);store.set('bed',bed);fit()}
+function paint(){bed.forEach((c,k)=>{$(`#bed [data-p="${k}"]`).style.setProperty('--c',col(c).hex);$('#pn'+k).textContent=col(c).name;$(`[name=part${k}][value=${c}]`).checked=true});$('#hTotal').textContent=rs(three());$('#bed').setAttribute('aria-label',`Bed colours: ${col(bed[0]).name.toLowerCase()} sheet, ${col(bed[1]).name.toLowerCase()} pillowcases, ${col(bed[2]).name.toLowerCase()} throw`);wear(bed[0]);store.set('bed',bed);fit()}
 $('#dress').addEventListener('change',e=>{const m=/^part(\d)$/.exec(e.target.name);if(m){bed=[...bed];bed[m[1]]=e.target.value}else bsize=e.target.value;paint()});
 $('#match').onclick=()=>{mi=(mi+1)%MATCHES.length;bed=[...MATCHES[mi]];paint()};
 $('#dress').onsubmit=e=>{e.preventDefault();PARTS.forEach(([id],k)=>put(id,bed[k],opts(item(id)).length?bsize:'',1));openBag()};
