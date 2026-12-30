@@ -54,7 +54,9 @@ The photographs in Shaandar, Zargul, Raftaar and Dehleez were made with an AI im
 
 1. In `source/`, run `npm install`.
 2. Put the new screens in `source/shots/` and add a block in `source/samples.mjs`.
-3. Run `node build.mjs`, then copy everything in `source/dist/` to the top of the repository.
+3. Run `python3 images.py` (phone and thumbnail pictures) and, if the sample uses a new font, add it to `fonts.json` and run `python3 fonts.py`.
+4. For a new category, add its photo as `cats/category-name.webp` (440 x 330) and its place in `ORDER` in `build.mjs`.
+5. Run `node build.mjs`, then copy everything in `source/dist/` to the top of the repository.
 
 The sample businesses are concepts. Their products and prices are invented.
 Fonts: Familjen Grotesk, Public Sans, Rozha One, Gabarito, Lalezar, Albert Sans, Tenor Sans, Figtree, Rakkas, Instrument Sans, Archivo, Red Hat Display and Red Hat Text, SIL Open Font License.

@@ -135,7 +135,7 @@ export const SAMPLES = [
     open: 'Open the builder’s site',
   },
   {
-    id: 'dehleez', cat: 'Real estate', also: ['CRM'], name: 'Dehleez', type: 'Real estate website and CRM', like: 'real estate website with a CRM', key: 'deh', font: "'Red Hat Display'", weight: 800, track: '-0.03em', room: 210, roomM: 215, takesName: true,
+    id: 'dehleez', cat: 'Real estate', also: ['CRM'], name: 'Dehleez', type: 'Housing society website and CRM', like: 'housing society website with a CRM', key: 'deh', font: "'Red Hat Display'", weight: 800, track: '-0.03em', room: 210, roomM: 215, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/dehleez/', bg: '#c4dbe3', ink: '#14262d', btn: '#b23c20', btnInk: '#ffffff',
     line: 'Choose a property on a 3D model of the society. The enquiry lands in the CRM.',
     viewsLabel: 'Move through it',
