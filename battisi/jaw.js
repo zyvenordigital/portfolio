@@ -7,8 +7,10 @@ const CROOKED={11:[.5,-.5,.1,13,0],21:[-.1,1.3,-.3,-17,4],12:[.9,-2,.5,22,-6],22
 const ST=`attribute float stain;attribute float ao;varying float vS,vA,vT;varying vec3 vP;uniform float uH,uPuff;
 `;
 export async function makeJaw(cv,o={}){
- const r=await fetch(o.src||'jaw.gz');if(!r.ok||!self.DecompressionStream)throw Error('no model');
- const buf=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),hl=new DataView(buf).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),B=4+hl;
+ const r=await fetch(o.src||'jaw.bin');if(!r.ok)throw Error('no model');
+ let buf=await r.arrayBuffer();const mg=new Uint8Array(buf,0,2);/* some servers unpack the file on the way, some do not */
+ if(mg[0]===31&&mg[1]===139){if(!self.DecompressionStream)throw Error('old browser');buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}
+ const hl=new DataView(buf).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),B=4+hl;
  const small=innerWidth<800,R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;
  const S=new T.Scene(),cam=new T.PerspectiveCamera(24,1,50,900);
  /* studio light: one large softbox above, two strips, a warm floor */

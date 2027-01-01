@@ -68,7 +68,7 @@ const cv=$('#jaw'),br=$('#brush'),secs=['#p1','#p2','#p3'].map($);
 function where(){const y=innerHeight*.55;let n=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)n=i});if(n!==at){at=n;br.classList.remove('on');pose();bg()}}
 addEventListener('scroll',where,{passive:true});
 bg();braces();
-async function start(){try{const{makeJaw}=await import('./jaw.js');J=await makeJaw(cv,{src:'jaw.gz',shadow:'#5a2400'})}catch(e){$('#meter').hidden=true;$('.ask').querySelectorAll('button').forEach(b=>b.hidden=true);return}
+async function start(){try{const{makeJaw}=await import('./jaw.js');J=await makeJaw(cv,{src:'jaw.bin',shadow:'#5a2400'})}catch(e){console.warn('3D is off:',e.message);document.documentElement.classList.add('flat');$('#p1 .lead').lastChild.textContent='. Know the price first, then book on WhatsApp.';$('#p3 .lead').textContent='Choose the tooth, then tell us how it feels.';$('#meter').hidden=true;$('.ask').querySelectorAll('button').forEach(b=>b.hidden=true);return}
  where();pose();J.frame(1);cv.classList.add('on');cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.classList.remove('on')});
  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe($('#stage'));
  /* a short demonstration: one tooth is polished by itself */
