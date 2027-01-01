@@ -10,7 +10,7 @@ Add a client's name and the sample to show first:
 
 `https://zyvenordigital.github.io/portfolio/?for=Business%20Name&show=parat`
 
-`show` can be `jora`, `qadam`, `subah`, `manzil`, `buniyad`, `roshandan`, `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
+`show` can be `battisi`, `jora`, `qadam`, `subah`, `manzil`, `buniyad`, `roshandan`, `dehleez`, `shaandar`, `zargul`, `raftaar`, `shabnam`, `thandak`, `parat` or `naqshmira`. Use `%20` for spaces.
 
 ## Thandak, the 3D juice bar
 
@@ -25,6 +25,7 @@ Drinks, prices, colours and WhatsApp numbers are in the block marked `content` i
 
 | Folder | Business | Main idea |
 |---|---|---|
+| `battisi/` | Dental clinic, with an appointment desk in `battisi/desk.html` | Rub 3D teeth clean, drag the months of braces, tap the tooth that hurts. Prices, hours and numbers are in `battisi/data.js` |
 | `roshandan/` | Real estate, with a CRM in `roshandan/crm/` | Drag the sun and the house changes from sunrise to night |
 | `manzil/` | Apartment project | Scroll and a drawing becomes an eighteen floor tower, then tap any flat on it |
 | `buniyad/` | Construction company | Scroll from empty land to opening night, then work out the cost |
@@ -78,3 +79,5 @@ The photographs in Jhoola are from Unsplash (Unsplash License), cut out and reco
 The photographs in Naap are from Unsplash (Unsplash License), cut out and recoloured. The people in them have no link to the sample. Its font is Jost (SIL Open Font License).
 
 The three CRMs keep their sample data in the visitor's browser only (`localStorage`); all people, prices and phone numbers are invented. House photographs in Marla are from Unsplash (Unsplash License) and it uses three.js (MIT). Fonts: Schibsted Grotesk, Funnel Display, Overpass and Overpass Mono (SIL Open Font License).
+
+The 32 teeth and gums in Battisi are an original 3D model made for this sample. Its clinic photographs are from Unsplash (Unsplash License). Its fonts are Anek Latin and Noto Nastaliq Urdu (SIL Open Font License). It uses three.js (MIT).

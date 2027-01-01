@@ -17,9 +17,9 @@ const band = (s, i) => `<section class="band ${i % 2 ? 'flip' : ''}" id="${s.id}
 <div class="views" role="group" aria-label="${esc(s.viewsLabel)}"><span>${s.viewsLabel}</span>${s.views.map(([v, l], n) => `<button type="button" data-view="${v}" aria-pressed="${!n}">${l}</button>`).join('')}</div>
 <div class="about"><div><h2 id="${s.id}-t">${s.type}</h2><p class="line">${s.line}</p><a class="btn" href="${s.url}"${s.takesName ? ' data-named' : ''} target="_blank" rel="noopener">${s.open}</a><button type="button" class="tx" data-want="${s.id}">I want one like this</button></div>
 <div><h3>What customers can do</h3><ul>${s.can.map((c) => `<li>${c}</li>`).join('')}</ul></div><div><h3>Test it yourself</h3><p>${s.test}</p></div></div></section>`;
-const START = ['marla', 'sirhana', 'roshandan', 'rawana', 'zargul']; // shown first, one from each kind of business
+const START = ['battisi', 'marla', 'sirhana', 'roshandan', 'rawana', 'zargul']; // shown first, one from each kind of business
 SAMPLES.sort((a, b) => (START.indexOf(a.id) + 1 || 99) - (START.indexOf(b.id) + 1 || 99));
-const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id)), ORDER = ['E-commerce', 'Real estate', 'Clothing', 'Food and drink', 'CRM', 'Travel', 'Furniture', 'Home textiles', 'Jewellery', 'Shoes', 'Beauty', 'Construction'];
+const [A, B] = HERO.map(([id]) => SAMPLES.find((s) => s.id === id)), ORDER = ['E-commerce', 'Real estate', 'Clothing', 'Food and drink', 'CRM', 'Health', 'Travel', 'Furniture', 'Home textiles', 'Jewellery', 'Shoes', 'Beauty', 'Construction'];
 const all = [...new Set(SAMPLES.flatMap(catsOf))], cats = [...ORDER.filter((c) => all.includes(c)), ...all.filter((c) => !ORDER.includes(c))];
 for (const c of cats) if (!existsSync(`cats/${slug(c)}.webp`)) throw new Error(`Add a photo for "${c}": cats/${slug(c)}.webp (440 x 330)`);
 const data = { wa: WHATSAPP, samples: SAMPLES.map((s) => ({ id: s.id, name: s.name, like: s.like, type: s.type, cats: catsOf(s), thumb: shot(`${s.key}-${s.views[0][0]}-d-400`), views: Object.fromEntries(s.views.map(([v, , ...c]) => [v, { c, d: { src: shot(`${s.key}-${v}-d`), set: set(`${s.key}-${v}-d`), color: meta[`${s.key}-${v}-d`].color }, m: { src: shot(`${s.key}-${v}-m`), color: meta[`${s.key}-${v}-m`].color } }])) })) };
@@ -28,7 +28,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Zyvenor Digital: our work</title>
-<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a real estate CRM on a 3D map, a follow-up CRM for WhatsApp leads, a travel agency CRM, a real estate site with a CRM, groom and menswear, 3D jewellery, 3D running shoes, a skincare store, a 3D juice bar, a 3D bakery, a clothing store and e-commerce shops, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
+<meta name="claude:search" content="Portfolio of working website samples by Zyvenor Digital: a real estate CRM on a 3D map, a follow-up CRM for WhatsApp leads, a travel agency CRM, a dental clinic with 3D teeth, a real estate site with a CRM, groom and menswear, 3D jewellery, 3D running shoes, a skincare store, a 3D juice bar, a 3D bakery, a clothing store and e-commerce shops, with category filters. Type a business name to see it on every sample, switch views, open the live sites and write a message asking for a similar website. Work samples, web design portfolio.">
 <meta name="description" content="Working websites you can open and test. Type your business name to see it on each one.">
 <link rel="canonical" href="https://zyvenordigital.github.io/portfolio/">
 <meta property="og:type" content="website">

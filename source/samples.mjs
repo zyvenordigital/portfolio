@@ -5,6 +5,16 @@ export const INSTAGRAM = 'zyvenordigitalofficial';
 export const HERO = [['roshandan', 'dusk'], ['zargul', 'ring']]; // the computer and phone in the opening
 export const SAMPLES = [
   {
+    id: 'battisi', cat: 'Health', name: 'Battisi', type: 'Dental clinic website', like: 'dental clinic website', key: 'bat', font: "'Anek Latin'", weight: 800, track: '-0.04em', style: 'font-stretch:88%', room: 420, roomM: 190, takesName: true,
+    url: 'https://zyvenordigital.github.io/portfolio/battisi/', bg: '#ffcf33', ink: '#2b0a10', btn: '#2b0a10', btnInk: '#ffffff',
+    line: 'Patients rub 3D teeth clean, see what braces would do, tap the tooth that hurts and book on WhatsApp.',
+    viewsLabel: 'Show',
+    views: [['chai', 'Chai stains', '#d5aa63', '#2b0a10', '#2b0a10', '#ffffff'], ['clean', 'After a polish', '#ffcf33', '#2b0a10', '#2b0a10', '#ffffff'], ['braces', 'Braces', '#a9d5ec', '#2b0a10', '#2b0a10', '#ffffff'], ['pain', 'Tooth pain', '#4d101b', '#fff3dc', '#ffcf33', '#2b0a10']],
+    can: ['Tap the tooth that hurts and see the likely treatment and price', 'Preview metal, ceramic or clear braces month by month', 'Choose a lady dentist, a day and a time, then send it on WhatsApp'],
+    test: 'Rub the teeth with your finger, drag the braces, then book a visit and open the clinic’s appointment desk from the footer.',
+    open: 'Open the dental clinic website',
+  },
+  {
     id: 'marla', cat: 'CRM', also: ['Real estate'], name: 'Marla', type: 'Property dealer’s CRM on a 3D map', like: 'property dealer’s CRM', key: 'mar', font: "'Schibsted Grotesk'", weight: 800, track: '-0.045em', room: 230, roomM: 150, takesName: true,
     url: 'https://zyvenordigital.github.io/portfolio/marla/', bg: '#d9e6c4', ink: '#17324a', btn: '#17324a', btnInk: '#ffffff',
     line: 'Choose a buyer and the plots that fit rise from the map, with the WhatsApp message ready.',
